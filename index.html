@@ -1,0 +1,661 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Avrupa turizm haritası</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="Avrupa'daki ülkeleri ve onların NUTS3 ile NUTS2 bölgelerini gösteren etkileşimli koroplet harita. Ülkeye tıklayınca bölgelere iner. Konaklama gecesi, yabancı payı, kişi başı geceleme, yatak kapasitesi, nüfus ve ortanca yaş 2021-2025 için Eurostat verisiyle gösterilir. Veri olmayan bölgeler taramalı gri görünür.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+/* Atlas levhası: sakin mavi-gri zemin, tek tonlu mavi sıralı palet, veri yoksa taramalı nötr dolgu. */
+:root {
+  --bg: #f1f4f8;
+  --surface: #ffffff;
+  --ink: #14181f;
+  --ink-2: #475163;
+  --ink-3: #6b7587;
+  --line: #dbe1ea;
+  --sea: #e9eef4;
+  --context: #cdd4de;
+  --nodata: #e4e7ec;
+  --nodata-line: #aab3c1;
+  --halo: rgba(255,255,255,.88);
+  --accent: #1757ac;
+  --series: #257de0;
+  --bar-mute: #c3d4ea;
+  --focus: #1757ac;
+  --r1: #cce3fd; --r2: #9dc8f7; --r3: #6aabf1; --r4: #338ced; --r5: #2370cd; --r6: #1757ac; --r7: #0e3d7e;
+  --font-display: "Space Grotesk", "Inter", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e1218; --surface: #171c24; --ink: #eef1f5; --ink-2: #a8b2c0; --ink-3: #8691a1;
+    --line: #29303b; --sea: #10151c; --context: #2b323d; --nodata: #222933; --nodata-line: #4a5565;
+    --halo: rgba(14,18,24,.82); --accent: #6aabf1; --series: #338ced; --bar-mute: #2f3b4d; --focus: #9dc8f7;
+    --r1: #0f4a96; --r2: #1757ac; --r3: #2370cd; --r4: #338ced; --r5: #6aabf1; --r6: #9dc8f7; --r7: #cce3fd;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0e1218; --surface: #171c24; --ink: #eef1f5; --ink-2: #a8b2c0; --ink-3: #8691a1;
+  --line: #29303b; --sea: #10151c; --context: #2b323d; --nodata: #222933; --nodata-line: #4a5565;
+  --halo: rgba(14,18,24,.82); --accent: #6aabf1; --series: #338ced; --bar-mute: #2f3b4d; --focus: #9dc8f7;
+  --r1: #0f4a96; --r2: #1757ac; --r3: #2370cd; --r4: #338ced; --r5: #6aabf1; --r6: #9dc8f7; --r7: #cce3fd;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font: 14px/1.45 var(--font-body);
+  padding-block: 20px 28px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+[hidden] { display: none !important; }
+button, select { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.page { max-width: 1480px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+
+/* üst bölüm */
+.top { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 24px; }
+h1 { margin: 0; font: 700 26px/1.1 var(--font-display); letter-spacing: -.01em; text-wrap: balance; }
+.sub { margin: 4px 0 0; color: var(--ink-2); max-width: 62ch; }
+.crumbs { display: flex; align-items: center; gap: 8px; color: var(--ink-2); font-size: 13px; min-height: 30px; }
+.crumbs button { border: 1px solid var(--line); background: var(--surface); border-radius: 6px; padding: 4px 10px; cursor: pointer; }
+.crumbs button:hover { border-color: var(--accent); color: var(--accent); }
+.crumbs strong { color: var(--ink); font-weight: 600; }
+
+.toolbar { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: flex-end; padding: 12px 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
+.field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.field > label, .field > .lbl { font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); font-weight: 500; }
+select { appearance: none; background: var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%237a8494' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 10px center; border: 1px solid var(--line); border-radius: 8px; padding: 7px 30px 7px 10px; min-width: 230px; max-width: 100%; cursor: pointer; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--bg); }
+.seg button { border: 0; background: transparent; padding: 7px 12px; cursor: pointer; font-variant-numeric: tabular-nums; border-right: 1px solid var(--line); }
+.seg button:last-child { border-right: 0; }
+.seg button[aria-pressed="true"] { background: var(--accent); color: var(--surface); font-weight: 600; }
+.seg button:disabled { opacity: .45; cursor: not-allowed; }
+.metric-desc { flex: 1 1 280px; margin: 0; color: var(--ink-2); font-size: 13px; min-width: 0; }
+
+/* ana düzen */
+.layout { display: grid; grid-template-columns: minmax(0, 1fr) 390px; gap: 14px; align-items: start; }
+.map-card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; min-width: 0; }
+.notice { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; padding: 9px 14px; background: var(--bg); border-bottom: 1px solid var(--line); color: var(--ink-2); font-size: 13px; }
+.notice button { border: 1px solid var(--accent); background: transparent; color: var(--accent); border-radius: 6px; padding: 3px 10px; cursor: pointer; }
+.notice button:hover { background: var(--accent); color: var(--surface); }
+.map-box { position: relative; height: clamp(420px, calc(100vh - 340px), 760px); background: var(--sea); }
+svg#map { width: 100%; height: 100%; display: block; touch-action: pan-y; }
+.ctx { fill: var(--context); stroke: var(--surface); stroke-width: .5px; vector-effect: non-scaling-stroke; }
+.ctx.link { cursor: pointer; }
+.ctx.link:hover { fill: var(--nodata-line); }
+.reg { stroke: var(--surface); stroke-width: .5px; vector-effect: non-scaling-stroke; cursor: pointer; transition: fill .25s; }
+.reg.nd { fill: url(#nodata-hatch); }
+.reg.c1 { fill: var(--r1); } .reg.c2 { fill: var(--r2); } .reg.c3 { fill: var(--r3); } .reg.c4 { fill: var(--r4); }
+.reg.c5 { fill: var(--r5); } .reg.c6 { fill: var(--r6); } .reg.c7 { fill: var(--r7); }
+.reg.hl { stroke: var(--ink); stroke-width: 1.6px; }
+.reg.sel { stroke: var(--ink); stroke-width: 2.4px; }
+.lab { font: 500 10.5px var(--font-body); fill: var(--ink); paint-order: stroke; stroke: var(--halo); stroke-width: 3px; stroke-linejoin: round; pointer-events: none; text-anchor: middle; }
+.loading { position: absolute; inset: 0; display: grid; place-items: center; color: var(--ink-2); background: var(--sea); }
+.legend { padding: 10px 14px 12px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: flex-end; }
+.legend .ttl { font-size: 12px; color: var(--ink-2); margin-bottom: 4px; }
+.ramp { display: flex; width: 100%; }
+.ramp .step { flex: 1; min-width: 0; }
+.ramp .sw { height: 10px; }
+.ramp .sw:first-child { border-radius: 3px 0 0 3px; } .ramp .step:last-child .sw { border-radius: 0 3px 3px 0; }
+.lg { width: min(440px, 100%); }
+.ticks { position: relative; height: 16px; margin-top: 3px; font-size: 10.5px; color: var(--ink-2); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ticks span { position: absolute; top: 0; }
+.ticks .t0 { left: 0; } .ticks .t1 { right: 0; } .ticks .tm { transform: translateX(-50%); }
+.nodata-key { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--ink-2); padding-bottom: 1px; }
+.nodata-key i { width: 22px; height: 12px; border-radius: 3px; border: 1px solid var(--nodata-line); background: repeating-linear-gradient(45deg, var(--nodata) 0 3px, var(--nodata-line) 3px 4px); display: inline-block; }
+
+/* yan panel */
+.side { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px; min-width: 0; }
+.card h2 { margin: 0; font: 600 18px/1.2 var(--font-display); text-wrap: balance; }
+.card .meta { color: var(--ink-3); font-size: 12px; margin-top: 2px; }
+.big { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 8px; margin-top: 12px; }
+.big .num { font: 700 30px/1 var(--font-display); font-variant-numeric: tabular-nums; letter-spacing: -.01em; }
+.big .unit { color: var(--ink-2); font-size: 13px; }
+.big .rank { margin-left: auto; font-size: 12px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.big .none { font: 600 20px var(--font-display); color: var(--ink-3); }
+.sec { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); }
+.sec h3 { margin: 0 0 6px; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); font-weight: 500; display: flex; justify-content: space-between; gap: 8px; }
+.sec h3 span { text-transform: none; letter-spacing: 0; }
+.chart { width: 100%; height: auto; display: block; overflow: visible; }
+.chart text { font: 10.5px var(--font-body); fill: var(--ink-2); font-variant-numeric: tabular-nums; }
+.chart text.val { fill: var(--ink); font-weight: 600; }
+.empty { color: var(--ink-3); font-size: 13px; padding: 4px 0; }
+table.ind { width: 100%; border-collapse: collapse; font-size: 13px; }
+table.ind td { padding: 4px 0; border-bottom: 1px solid var(--line); }
+table.ind tr:last-child td { border-bottom: 0; }
+table.ind td:last-child { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+table.ind tr.cur td:first-child { font-weight: 600; }
+table.ind .na { color: var(--ink-3); font-style: italic; }
+
+.rank-card { padding-bottom: 6px; }
+.rank-card h2 { font-size: 15px; }
+.rank-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 8px; }
+.rank-head .cnt { font-size: 12px; color: var(--ink-3); }
+.ranklist { max-height: 360px; overflow: auto; margin: 0 -6px; padding: 0 6px; }
+.row { display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; gap: 8px; align-items: center; width: 100%; text-align: left; border: 0; background: transparent; padding: 5px 4px; border-radius: 6px; cursor: pointer; position: relative; }
+.row:hover, .row.hl { background: var(--bg); }
+.row.sel { background: var(--bg); box-shadow: inset 2px 0 0 var(--accent); }
+.row .rk { color: var(--ink-3); font-size: 12px; font-variant-numeric: tabular-nums; text-align: right; }
+.row .nm { min-width: 0; }
+.row .nm b { display: block; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.row .bar { display: block; height: 4px; border-radius: 2px; background: var(--series); margin-top: 3px; min-width: 2px; }
+.row .vv { font-size: 13px; font-variant-numeric: tabular-nums; }
+.row.na { color: var(--ink-3); }
+.row.na .vv { font-style: italic; font-size: 12px; }
+
+.tip { position: fixed; z-index: 50; pointer-events: none; background: var(--ink); color: var(--surface); padding: 8px 10px; border-radius: 8px; font-size: 12.5px; max-width: 260px; box-shadow: 0 6px 20px rgba(0,0,0,.22); }
+.tip b { display: block; font-size: 13px; }
+.tip .t2 { opacity: .75; }
+.tip .t3 { margin-top: 4px; font-variant-numeric: tabular-nums; }
+.foot { color: var(--ink-3); font-size: 12px; line-height: 1.55; max-width: 110ch; }
+.foot p { margin: 0 0 6px; }
+
+@media (max-width: 980px) {
+  .layout { grid-template-columns: minmax(0, 1fr); }
+  .map-box { height: clamp(360px, 58vh, 560px); }
+  .ranklist { max-height: 300px; }
+}
+@media (max-width: 520px) {
+  h1 { font-size: 22px; }
+  select { min-width: 0; width: 100%; }
+  .field.metric { flex: 1 1 100%; }
+  .seg button { padding: 7px 9px; }
+}
+@media (prefers-reduced-motion: reduce) { .reg { transition: none; } }
+</style>
+
+<div class="page">
+  <div class="top">
+    <div>
+      <h1>Avrupa turizm haritası</h1>
+      <p class="sub">Önce ülkelere bak, sonra bir ülkeye tıklayıp NUTS3 bölgelerine in. Konaklama, kapasite ve nüfus göstergeleri, 2021–2025.</p>
+    </div>
+    <div class="crumbs" id="crumbs"></div>
+  </div>
+
+  <div class="toolbar">
+    <div class="field metric">
+      <label for="metric">Gösterge</label>
+      <select id="metric"></select>
+    </div>
+    <div class="field">
+      <span class="lbl" id="yl">Yıl</span>
+      <div class="seg" id="years" role="group" aria-labelledby="yl"></div>
+    </div>
+    <div class="field">
+      <span class="lbl" id="ll">Bölge düzeyi</span>
+      <div class="seg" id="levels" role="group" aria-labelledby="ll">
+        <button type="button" data-l="3" aria-pressed="true">NUTS3</button>
+        <button type="button" data-l="2" aria-pressed="false">NUTS2</button>
+      </div>
+    </div>
+    <p class="metric-desc" id="mdesc"></p>
+  </div>
+
+  <div class="layout">
+    <div class="map-card">
+      <div class="notice" id="notice" hidden></div>
+      <div class="map-box" id="mapbox">
+        <svg id="map" role="img" aria-label="Avrupa haritası. Ülkelere ve bölgelere tıklanabilir; sağdaki liste aynı verinin tablo görünümüdür.">
+          <defs>
+            <pattern id="nodata-hatch" patternUnits="userSpaceOnUse" width="5" height="5">
+              <rect width="5" height="5" fill="var(--nodata)"/>
+              <line x1="0" y1="0" x2="0" y2="5" stroke="var(--nodata-line)" stroke-width="1.4"/>
+            </pattern>
+          </defs>
+          <g id="world"><g id="gctx"></g><g id="greg"></g></g>
+          <g id="glab"></g>
+        </svg>
+        <div class="loading" id="loading">Harita ve veriler yükleniyor…</div>
+      </div>
+      <div class="legend" id="legend"></div>
+    </div>
+
+    <aside class="side">
+      <section class="card" id="card" aria-live="polite"></section>
+      <section class="card rank-card">
+        <div class="rank-head"><h2 id="rank-title">Sıralama</h2><span class="cnt" id="rank-cnt"></span></div>
+        <div class="ranklist" id="ranklist"></div>
+      </section>
+    </aside>
+  </div>
+
+  <div class="foot">
+    <p><b>Nasıl okunur.</b> Geceleme, oteller, tatil amaçlı kısa süreli konaklama ve kamp alanlarının (NACE I551–I553) kayıtlarına dayanır ve gecenin geçirildiği bölgede sayılır. Kişi başı ve km² başına oranlar, geceleme verisini aynı yılın 1 Ocak nüfusuna ve alanına böler. Renk sınıfları görünen bölgelerin dağılımına göre (eşit sayıda bölge) belirlenir. Bazı değerler Eurostat tarafından tahmin veya geçici olarak işaretlenmiştir.</p>
+    <p><b>Veri yok.</b> Gizlilik nedeniyle yayımlanmayan ya da hiç sağlanmayan hücreler taramalı gri görünür. NUTS sınıflaması 2024'te değişti; eski kodlarla yayımlanan bazı bölgeler 2021–2023'te NUTS3 haritasında veri yok görünür. Birleşik Krallık NUTS 2024 sınırlarında yer almaz. İspanya kapasite verisinde yoktur. Türkiye için turizm verisi Eurostat'ta il (NUTS3) düzeyinde yayımlanmıyor, NUTS2 düzeyinde var.</p>
+    <p><b>Kaynak.</b> Eurostat: demo_r_pjangrp3, demo_r_pjanind3, reg_area3, tour_occ_nin2, tour_occ_nin2m, tour_cap_nuts2. Sınırlar: © EuroGeographics, GISCO NUTS 2024, Nuts2json sadeleştirmesi.</p>
+  </div>
+</div>
+<div class="tip" id="tip" hidden></div>
+
+<script src="vendor/d3.min.js"></script>
+<script>
+(function () {
+'use strict';
+
+/* ---------- sabitler ---------- */
+var MONTHS = ['Oca','Şub','Mar','Nis','May','Haz','Tem','Ağu','Eyl','Eki','Kas','Ara'];
+var LEVEL_NAME = { 0: 'Ülke', 2: 'NUTS2', 3: 'NUTS3' };
+var EU_PTS = [];
+[-25, -10, 10, 30, 45].forEach(function (lo) { [34, 40, 52, 60, 67, 71].forEach(function (la) { EU_PTS.push([lo, la]); }); });
+/* Uzak adalar yüzünden şişen sınır kutularını elle daraltıyoruz */
+var EXT = { NO: [[3.5, 57.8], [31.5, 71.3]], PT: [[-9.7, 36.9], [-6.1, 42.2]] };
+
+var nfInt = new Intl.NumberFormat('tr-TR', { maximumFractionDigits: 0 });
+var nf1 = new Intl.NumberFormat('tr-TR', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+var nf2 = new Intl.NumberFormat('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+var nfC = new Intl.NumberFormat('tr-TR', { notation: 'compact', maximumFractionDigits: 1 });
+
+function g(s, k, yi) { var a = s && s[k]; return a && a[yi] != null ? a[yi] : null; }
+function div(a, b) { return a != null && b != null && b > 0 ? a / b : null; }
+
+var METRICS = [
+  { key: 'nt', grp: 'Turizm', label: 'Konaklama gecesi (toplam)', unit: 'gece', kind: 'count',
+    f: function (s, y) { return g(s, 'nt', y); }, desc: 'Oteller, tatil konaklamaları ve kamp alanlarında geçirilen toplam gece sayısı (yerli ve yabancı).' },
+  { key: 'fs', grp: 'Turizm', label: 'Yabancı misafir payı', unit: '%', kind: 'pct',
+    f: function (s, y) { var r = div(g(s, 'nf', y), g(s, 'nt', y)); return r == null ? null : r * 100; }, desc: 'Toplam geceleme içinde yabancı ülkelerde yaşayanların payı.' },
+  { key: 'npc', grp: 'Turizm', label: 'Kişi başı geceleme', unit: 'gece/kişi', kind: 'ratio',
+    f: function (s, y) { return div(g(s, 'nt', y), g(s, 'pop', y)); }, desc: 'Konaklama gecesi ÷ 1 Ocak nüfusu. Turizmin yerel nüfusa göre yoğunluğunu gösterir.' },
+  { key: 'npk', grp: 'Turizm', label: 'km² başına geceleme', unit: 'gece/km²', kind: 'ratio',
+    f: function (s, y) { return div(g(s, 'nt', y), g(s, 'area', y)); }, desc: 'Konaklama gecesi ÷ bölgenin yüz ölçümü.' },
+  { key: 'npb', grp: 'Turizm', label: 'Yatak başına geceleme', unit: 'gece/yatak', kind: 'ratio',
+    f: function (s, y) { return div(g(s, 'nt', y), g(s, 'bed', y)); }, desc: 'Konaklama gecesi ÷ yatak sayısı. Yatakların yıl boyunca ne kadar kullanıldığına yakın bir ölçü.' },
+  { key: 'bed', grp: 'Turizm', label: 'Yatak sayısı', unit: 'yatak', kind: 'count',
+    f: function (s, y) { return g(s, 'bed', y); }, desc: 'Turistik konaklama tesislerindeki toplam yatak sayısı.' },
+  { key: 'pop', grp: 'Nüfus', label: 'Nüfus', unit: 'kişi', kind: 'count',
+    f: function (s, y) { return g(s, 'pop', y); }, desc: '1 Ocak itibarıyla nüfus.' },
+  { key: 'den', grp: 'Nüfus', label: 'Nüfus yoğunluğu', unit: 'kişi/km²', kind: 'ratio',
+    f: function (s, y) { return div(g(s, 'pop', y), g(s, 'area', y)); }, desc: 'Nüfus ÷ bölgenin yüz ölçümü.' },
+  { key: 'age', grp: 'Nüfus', label: 'Ortanca yaş', unit: 'yaş', kind: 'age',
+    f: function (s, y) { return g(s, 'age', y); }, desc: 'Nüfusu yaşa göre sıraladığınızda ortadaki kişinin yaşı.' }
+];
+var MBY = {}; METRICS.forEach(function (m) { MBY[m.key] = m; });
+var EXTRA_ROWS = [{ label: 'Tesis sayısı', unit: 'tesis', f: function (s, y) { return g(s, 'est', y); }, kind: 'count' }];
+
+function fmt(m, v, full) {
+  if (v == null) return 'veri yok';
+  switch (m.kind) {
+    case 'count': return full || Math.abs(v) < 10000 ? nfInt.format(v) : nfC.format(v);
+    case 'pct': return nf1.format(v) + '%';
+    case 'age': return nf1.format(v);
+    default: return v >= 100 ? nfInt.format(v) : v >= 10 ? nf1.format(v) : nf2.format(v);
+  }
+}
+function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+function shortName(n) { return n.split('/')[0].split(',')[0].trim(); }
+function uOf(m) { return m.kind === 'pct' ? '' : ' ' + m.unit; }
+
+/* ---------- durum ---------- */
+var S = { view: 'eu', level: 3, metric: 'nt', yi: 4, sel: null, hover: null };
+var D, FE = {}, N0IDS = [], BYC = {};   // veri, öznitelikler, ülke listesi, ülke -> düzey -> id listesi
+var YEARS;
+var $ = function (id) { return document.getElementById(id); };
+var svg = d3.select('#map'), gWorld = d3.select('#world'), gCtx = d3.select('#gctx'), gReg = d3.select('#greg'), gLab = d3.select('#glab');
+var proj, pathGen, dCache = new Map(), bCache = new Map(), curT = { k: 1, x: 0, y: 0 };
+var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var VIEW = {};   // son hesaplanan görünüm: değerler, sıralar, sınıflar
+
+/* ---------- yükleme ---------- */
+Promise.all(['data/data.json', 'data/nutsrg_0.json', 'data/nutsrg_2.json', 'data/nutsrg_3.json'].map(function (u) {
+  return fetch(u).then(function (r) { if (!r.ok) throw new Error(u); return r.json(); });
+})).then(function (res) {
+  D = res[0]; YEARS = D.years;
+  [res[1], res[2], res[3]].forEach(function (gj) { gj.features.forEach(function (f) { FE[f.properties.id] = f; }); });
+  Object.keys(D.regions).forEach(function (id) {
+    var r = D.regions[id];
+    if (r.l === 0) { N0IDS.push(id); return; }
+    (BYC[r.c] = BYC[r.c] || { 2: [], 3: [] })[r.l].push(id);
+  });
+  buildControls();
+  $('loading').hidden = true;
+  setupProjection();
+  readHash(true);
+  render(false);
+  window.addEventListener('resize', debounce(function () { setupProjection(); render(false); }, 150));
+  window.addEventListener('hashchange', function () { readHash(false); render(true); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') { if (S.sel && S.sel !== S.view) { S.sel = S.view; render(false); } else if (S.view !== 'eu') { goEurope(); } }
+  });
+}).catch(function (e) { $('loading').textContent = 'Veriler yüklenemedi: ' + e.message; });
+
+function debounce(fn, ms) { var t; return function () { clearTimeout(t); t = setTimeout(fn, ms); }; }
+
+/* ---------- kontroller ---------- */
+function buildControls() {
+  var sel = $('metric'), grp = null, og;
+  METRICS.forEach(function (m) {
+    if (m.grp !== grp) { og = document.createElement('optgroup'); og.label = m.grp; sel.appendChild(og); grp = m.grp; }
+    var o = document.createElement('option'); o.value = m.key; o.textContent = m.label; og.appendChild(o);
+  });
+  sel.value = S.metric;
+  sel.addEventListener('change', function () { S.metric = sel.value; render(false); });
+  var yb = $('years');
+  YEARS.forEach(function (y, i) {
+    var b = document.createElement('button'); b.type = 'button'; b.textContent = y; b.dataset.i = i;
+    b.setAttribute('aria-pressed', i === S.yi ? 'true' : 'false');
+    b.addEventListener('click', function () { S.yi = i; render(false); });
+    yb.appendChild(b);
+  });
+  $('levels').querySelectorAll('button').forEach(function (b) {
+    b.addEventListener('click', function () { S.level = +b.dataset.l; S.sel = S.view === 'eu' ? null : S.view; render(false); });
+  });
+}
+
+function readHash(init) {
+  var h = (location.hash || '').replace('#', '').toUpperCase();
+  if (h && D.regions[h] && D.regions[h].l === 0 && D.series[h]) { S.view = h; S.sel = h; }
+  else if (!h || !init) { S.view = 'eu'; S.sel = null; }
+}
+function goCountry(c) {
+  if (!D.series[c]) return;
+  S.view = c; S.sel = c; S.hover = null; hideTip();
+  try { history.replaceState(null, '', '#' + c); } catch (e) { location.hash = c; }
+  render(true);
+}
+function goEurope() {
+  S.view = 'eu'; S.sel = null; S.hover = null; hideTip();
+  try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { location.hash = ''; }
+  render(true);
+}
+
+/* ---------- projeksiyon ---------- */
+function setupProjection() {
+  var r = $('map').getBoundingClientRect();
+  var W = Math.max(300, r.width), H = Math.max(260, r.height);
+  svg.attr('viewBox', '0 0 ' + W + ' ' + H);
+  proj = d3.geoAzimuthalEqualArea().rotate([-10, -52]).precision(0.3);
+  proj.fitExtent([[10, 10], [W - 10, H - 10]], { type: 'MultiPoint', coordinates: EU_PTS });
+  pathGen = d3.geoPath(proj);
+  dCache.clear(); bCache.clear();
+  VIEW.W = W; VIEW.H = H;
+}
+function dOf(id) { var d = dCache.get(id); if (d === undefined) { d = pathGen(FE[id]) || ''; dCache.set(id, d); } return d; }
+function bOf(id) {
+  var b = bCache.get(id); if (b) return b;
+  if (EXT[id]) {
+    var p = EXT[id].map(function (c) { return proj(c); });
+    var q = proj([EXT[id][0][0], EXT[id][1][1]]), q2 = proj([EXT[id][1][0], EXT[id][0][1]]);
+    var xs = [p[0][0], p[1][0], q[0], q2[0]], ys = [p[0][1], p[1][1], q[1], q2[1]];
+    b = [[Math.min.apply(null, xs), Math.min.apply(null, ys)], [Math.max.apply(null, xs), Math.max.apply(null, ys)]];
+  } else b = pathGen.bounds(FE[id]);
+  bCache.set(id, b); return b;
+}
+function targetT() {
+  if (S.view === 'eu') return { k: 1, x: 0, y: 0 };
+  var b = bOf(S.view), W = VIEW.W, H = VIEW.H;
+  var bw = Math.max(b[1][0] - b[0][0], 1), bh = Math.max(b[1][1] - b[0][1], 1);
+  var k = Math.min(0.9 * W / bw, 0.9 * H / bh, 14);
+  return { k: k, x: W / 2 - k * (b[0][0] + b[1][0]) / 2, y: H / 2 - k * (b[0][1] + b[1][1]) / 2 };
+}
+function applyT(t) {
+  curT = t;
+  gWorld.attr('transform', 'translate(' + t.x + ',' + t.y + ') scale(' + t.k + ')');
+  d3.select('#nodata-hatch').attr('patternTransform', 'scale(' + (1 / t.k) + ')');
+}
+
+/* ---------- görünüm hesabı ---------- */
+function itemsForView() {
+  var reg = [], ctx = [];
+  if (S.view === 'eu') {
+    N0IDS.forEach(function (id) { (D.series[id] ? reg : ctx).push(id); });
+  } else {
+    N0IDS.forEach(function (id) { if (id !== S.view) ctx.push(id); });
+    reg = (BYC[S.view] && BYC[S.view][S.level] || []).filter(function (id) { return FE[id]; });
+  }
+  return { reg: reg, ctx: ctx };
+}
+function valueOf(id) { return MBY[S.metric].f(D.series[id], S.yi); }
+
+function computeView() {
+  var it = itemsForView(), m = MBY[S.metric];
+  var vals = {}, list = [];
+  it.reg.forEach(function (id) { var v = valueOf(id); vals[id] = v; if (v != null && isFinite(v)) list.push(v); });
+  list.sort(function (a, b) { return a - b; });
+  var uniq = list.filter(function (v, i) { return i === 0 || v !== list[i - 1]; });
+  var n = Math.min(7, uniq.length), th = [];
+  for (var i = 1; i < n; i++) { var q = d3.quantileSorted(list, i / n); if (!th.length || q > th[th.length - 1]) th.push(q); }
+  n = th.length + 1; if (!uniq.length) n = 0;
+  var ramp = [];
+  for (var j = 0; j < n; j++) ramp.push(n === 1 ? 4 : Math.round(j * 6 / (n - 1)) + 1);
+  function cls(v) { if (v == null || !isFinite(v)) return 'nd'; var c = 0; while (c < th.length && v >= th[c]) c++; return 'c' + ramp[c]; }
+  var order = it.reg.slice().sort(function (a, b) {
+    var va = vals[a], vb = vals[b];
+    if (va == null && vb == null) return D.regions[a].n < D.regions[b].n ? -1 : 1;
+    if (va == null) return 1; if (vb == null) return -1; return vb - va;
+  });
+  var rank = {}, r = 0; order.forEach(function (id) { if (vals[id] != null) rank[id] = ++r; });
+  VIEW.items = it; VIEW.vals = vals; VIEW.th = th; VIEW.n = n; VIEW.ramp = ramp; VIEW.cls = cls; VIEW.order = order;
+  VIEW.rank = rank; VIEW.have = list.length; VIEW.min = list[0]; VIEW.max = list[list.length - 1]; VIEW.m = m;
+}
+
+/* ---------- çizim ---------- */
+function render(animate) {
+  computeView();
+  var m = VIEW.m;
+  document.querySelectorAll('#years button').forEach(function (b) { b.setAttribute('aria-pressed', +b.dataset.i === S.yi ? 'true' : 'false'); });
+  document.querySelectorAll('#levels button').forEach(function (b) {
+    b.setAttribute('aria-pressed', +b.dataset.l === S.level ? 'true' : 'false');
+    b.disabled = S.view === 'eu';
+  });
+  $('metric').value = S.metric;
+  $('mdesc').textContent = m.desc;
+  drawCrumbs(); drawMap(animate); drawLegend(); drawNotice(); drawList(); drawCard();
+}
+
+function drawCrumbs() {
+  var c = $('crumbs');
+  if (S.view === 'eu') { c.innerHTML = '<strong>Avrupa</strong><span>· ülkeye tıklayarak bölgelere in</span>'; return; }
+  c.innerHTML = '<button type="button" id="back">← Avrupa</button><span>›</span><strong>' + esc(D.regions[S.view].n) + '</strong><span>· ' + LEVEL_NAME[S.level] + ' bölgeleri</span>';
+  $('back').addEventListener('click', goEurope);
+}
+
+function drawMap(animate) {
+  var it = VIEW.items, vals = VIEW.vals;
+  var ctx = gCtx.selectAll('path').data(it.ctx, function (d) { return d; });
+  ctx.exit().remove();
+  ctx.enter().append('path').merge(ctx)
+    .attr('d', dOf)
+    .attr('class', function (id) { return 'ctx' + (D.series[id] ? ' link' : ''); })
+    .on('click', function (e, id) { if (D.series[id]) goCountry(id); })
+    .on('pointermove', function (e, id) { showTip(e, id, true); })
+    .on('pointerleave', hideTip);
+  var reg = gReg.selectAll('path').data(it.reg, function (d) { return d; });
+  reg.exit().remove();
+  reg.enter().append('path').merge(reg)
+    .attr('d', dOf)
+    .attr('class', function (id) { return 'reg ' + VIEW.cls(vals[id]) + (id === S.sel && S.view !== 'eu' && id !== S.view ? ' sel' : ''); })
+    .on('click', function (e, id) { onRegionClick(id); })
+    .on('pointermove', function (e, id) { setHover(id); showTip(e, id, false); })
+    .on('pointerleave', function () { setHover(null); hideTip(); });
+  var t = targetT();
+  gLab.selectAll('*').remove();
+  if (!animate || reduce) { applyT(t); drawLabels(); return; }
+  var from = curT, ip = d3.interpolateObject(from, t);
+  gWorld.interrupt().transition().duration(650).ease(d3.easeCubicInOut)
+    .tween('z', function () { return function (u) { applyT(ip(u)); }; })
+    .on('end', function () { applyT(t); drawLabels(); });
+}
+
+function drawLabels() {
+  gLab.selectAll('*').remove();
+  var ids = VIEW.items.reg, t = curT, placed = [], cand = [];
+  ids.forEach(function (id) {
+    var b = bOf(id), w = (b[1][0] - b[0][0]) * t.k, h = (b[1][1] - b[0][1]) * t.k;
+    cand.push({ id: id, w: w, h: h, area: w * h });
+  });
+  cand.sort(function (a, b) { return b.area - a.area; });
+  cand.forEach(function (c) {
+    var name = shortName(D.regions[c.id].n);
+    var minW = S.view === 'eu' ? 34 : 56;
+    if (c.w < minW || c.h < 14) return;
+    if (name.length * 5.6 + 8 > c.w) return;
+    var p = pathGen.centroid(FE[c.id]); if (!isFinite(p[0])) return;
+    var x = p[0] * t.k + t.x, y = p[1] * t.k + t.y, tw = name.length * 5.6 + 6, th = 14;
+    if (x < 0 || y < 0 || x > VIEW.W || y > VIEW.H) return;
+    var box = [x - tw / 2, y - th, x + tw / 2, y + 3];
+    for (var i = 0; i < placed.length; i++) { var q = placed[i]; if (box[0] < q[2] && box[2] > q[0] && box[1] < q[3] && box[3] > q[1]) return; }
+    placed.push(box);
+    gLab.append('text').attr('class', 'lab').attr('x', x).attr('y', y).text(name);
+  });
+}
+
+function setHover(id) {
+  if (S.hover === id) return;
+  S.hover = id;
+  gReg.selectAll('path').classed('hl', function (d) { return d === id; }).filter(function (d) { return d === id; }).raise();
+  document.querySelectorAll('.row').forEach(function (r) { r.classList.toggle('hl', r.dataset.id === id); });
+}
+function onRegionClick(id) {
+  if (S.view === 'eu') { goCountry(id); return; }
+  S.sel = S.sel === id ? S.view : id;
+  render(false);
+}
+
+/* ---------- ipucu ---------- */
+function showTip(e, id, ctxOnly) {
+  var tip = $('tip'), r = D.regions[id], m = VIEW.m, html;
+  if (ctxOnly && !D.series[id]) { html = '<b>' + esc(r.n) + '</b><div class="t2">Bu ülke için veri yok</div>'; }
+  else if (ctxOnly) { html = '<b>' + esc(r.n) + '</b><div class="t2">Ülke · tıkla ve bölgelerine in</div>'; }
+  else {
+    var v = VIEW.vals[id];
+    html = '<b>' + esc(shortName(r.n)) + '</b><div class="t2">' + LEVEL_NAME[r.l] + ' · ' + id + (r.l ? ' · ' + esc(D.regions[r.c].n) : '') + '</div>' +
+      '<div class="t3">' + esc(m.label) + ' ' + YEARS[S.yi] + ': <b style="display:inline">' + (v == null ? 'veri yok' : fmt(m, v, true) + uOf(m)) + '</b></div>' +
+      (S.view === 'eu' ? '<div class="t2" style="margin-top:3px">Tıkla: bölgelere in</div>' : '');
+  }
+  tip.innerHTML = html; tip.hidden = false;
+  var x = e.clientX + 14, y = e.clientY + 14, w = tip.offsetWidth, h = tip.offsetHeight;
+  if (x + w > window.innerWidth - 8) x = e.clientX - w - 14;
+  if (y + h > window.innerHeight - 8) y = e.clientY - h - 14;
+  tip.style.left = Math.max(8, x) + 'px'; tip.style.top = Math.max(8, y) + 'px';
+}
+function hideTip() { $('tip').hidden = true; }
+
+/* ---------- gösterge ---------- */
+function drawLegend() {
+  var el = $('legend'), m = VIEW.m, n = VIEW.n, h = '';
+  if (n) {
+    h += '<div class="lg"><div class="ttl">' + esc(m.label) + ' · ' + YEARS[S.yi] + ' (' + m.unit + ')</div><div class="ramp">';
+    for (var i = 0; i < n; i++) {
+      var lo = i === 0 ? VIEW.min : VIEW.th[i - 1], hi = i === n - 1 ? VIEW.max : VIEW.th[i];
+      h += '<div class="step" title="' + esc(fmt(m, lo, true) + ' – ' + fmt(m, hi, true)) + '"><div class="sw" style="background:var(--r' + VIEW.ramp[i] + ')"></div></div>';
+    }
+    h += '</div><div class="ticks"><span class="t0">' + fmt(m, VIEW.min) + '</span>';
+    var lw = ($('legend').clientWidth || 360) - 28, thin = Math.min(lw, 440) / n < 72;
+    for (var j = 0; j < n - 1; j++) {
+      if (thin && ((j + 1) % 2 !== 0 || j + 1 >= n - 1)) continue;
+      h += '<span class="tm" style="left:' + (100 * (j + 1) / n) + '%">' + fmt(m, VIEW.th[j]) + '</span>';
+    }
+    h += '<span class="t1">' + fmt(m, VIEW.max) + '</span></div></div>';
+  } else h += '<div class="ttl">Bu görünümde gösterilecek değer yok.</div>';
+  var nd = VIEW.items.reg.length - VIEW.have;
+  if (nd > 0) h += '<div class="nodata-key"><i></i>Veri yok: ' + nd + (S.view === 'eu' ? ' ülke' : ' bölge') + '</div>';
+  el.innerHTML = h;
+}
+
+function drawNotice() {
+  var el = $('notice'), msg = '', btn = '';
+  if (VIEW.items.reg.length && VIEW.have === 0) {
+    var cn = S.view === 'eu' ? 'Avrupa' : D.regions[S.view].n;
+    msg = '<span><b>' + esc(cn) + '</b> için bu gösterge ' + YEARS[S.yi] + ' yılında ' + (S.view === 'eu' ? '' : LEVEL_NAME[S.level] + ' düzeyinde ') + 'yayımlanmıyor.</span>';
+    if (S.view !== 'eu') {
+      var other = S.level === 3 ? 2 : 3, ids = BYC[S.view] && BYC[S.view][other] || [];
+      var has = ids.some(function (id) { return valueOf(id) != null; });
+      if (has) btn = '<button type="button" id="switchlvl">' + LEVEL_NAME[other] + ' düzeyine geç</button>';
+    }
+  } else if (S.view !== 'eu' && S.level === 3 && S.yi < 3) {
+    msg = '<span>NUTS sınıflaması 2024\'te değişti. ' + YEARS[S.yi] + ' için bazı bölgeler haritada veri yok görünebilir.</span>';
+  }
+  el.hidden = !msg; el.innerHTML = msg + btn;
+  var b = $('switchlvl'); if (b) b.addEventListener('click', function () { S.level = S.level === 3 ? 2 : 3; S.sel = S.view; render(false); });
+}
+
+/* ---------- liste (tablo görünümü) ---------- */
+function drawList() {
+  var m = VIEW.m, ord = VIEW.order, max = VIEW.max || 1;
+  $('rank-title').textContent = S.view === 'eu' ? 'Ülkeler' : D.regions[S.view].n + ' · ' + LEVEL_NAME[S.level];
+  $('rank-cnt').textContent = VIEW.have + ' / ' + ord.length + ' değer var';
+  var h = ord.map(function (id) {
+    var v = VIEW.vals[id], r = D.regions[id], na = v == null;
+    var w = na ? 0 : Math.max(1, Math.round(100 * v / max));
+    return '<button type="button" class="row' + (na ? ' na' : '') + (id === S.sel && id !== S.view ? ' sel' : '') + '" data-id="' + id + '"><span class="rk">' + (na ? '–' : VIEW.rank[id]) + '</span>' +
+      '<span class="nm"><b>' + esc(shortName(r.n)) + '</b>' + (na ? '' : '<span class="bar" style="width:' + w + '%"></span>') + '</span>' +
+      '<span class="vv">' + (na ? 'veri yok' : fmt(m, v)) + '</span></button>';
+  }).join('');
+  var box = $('ranklist'); box.innerHTML = h || '<div class="empty">Bu görünümde bölge yok.</div>';
+  box.querySelectorAll('.row').forEach(function (b) {
+    b.addEventListener('click', function () { onRegionClick(b.dataset.id); });
+    b.addEventListener('mouseenter', function () { setHover(b.dataset.id); });
+    b.addEventListener('mouseleave', function () { setHover(null); });
+  });
+}
+
+/* ---------- bölge kartı ---------- */
+function barChart(vals, labels, sel, m) {
+  var W = 340, H = 92, top = 16, bot = 16, pw = W / vals.length, bw = Math.min(34, pw * 0.62);
+  var nums = vals.filter(function (v) { return v != null; }), max = nums.length ? Math.max.apply(null, nums) : 1;
+  var s = '<svg class="chart" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Yıllara göre ' + esc(m.label) + '">';
+  s += '<line x1="0" x2="' + W + '" y1="' + (H - bot) + '" y2="' + (H - bot) + '" stroke="var(--line)"/>';
+  vals.forEach(function (v, i) {
+    var cx = pw * i + pw / 2;
+    if (v == null) {
+      s += '<text x="' + cx + '" y="' + (H - bot - 5) + '" text-anchor="middle" style="font-style:italic">yok</text>';
+    } else {
+      var hh = max > 0 ? Math.max(2, (H - top - bot) * v / max) : 2, y = H - bot - hh;
+      s += '<rect x="' + (cx - bw / 2) + '" y="' + y + '" width="' + bw + '" height="' + hh + '" rx="3" fill="' + (i === sel ? 'var(--series)' : 'var(--bar-mute)') + '"/>';
+      if (i === sel) s += '<text class="val" x="' + cx + '" y="' + (y - 4) + '" text-anchor="middle">' + esc(fmt(m, v)) + '</text>';
+    }
+    s += '<text x="' + cx + '" y="' + (H - 3) + '" text-anchor="middle"' + (i === sel ? ' class="val"' : '') + '>' + labels[i] + '</text>';
+  });
+  return s + '</svg>';
+}
+function monthChart(arr, peakLabel) {
+  var W = 340, H = 100, top = 6, bot = 16, pw = W / 12, bw = pw * 0.66;
+  var max = Math.max.apply(null, arr.map(function (v) { return v || 0; })) || 1;
+  var pk = arr.indexOf(Math.max.apply(null, arr.filter(function (v) { return v != null; })));
+  var s = '<svg class="chart" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Aylara göre konaklama gecesi">';
+  s += '<line x1="0" x2="' + W + '" y1="' + (H - bot) + '" y2="' + (H - bot) + '" stroke="var(--line)"/>';
+  arr.forEach(function (v, i) {
+    var cx = pw * i + pw / 2;
+    if (v != null) {
+      var hh = Math.max(1.5, (H - top - bot) * v / max);
+      s += '<rect x="' + (cx - bw / 2) + '" y="' + (H - bot - hh) + '" width="' + bw + '" height="' + hh + '" rx="2" fill="' + (i === pk ? 'var(--series)' : 'var(--bar-mute)') + '"><title>' + MONTHS[i] + ': ' + nfInt.format(v) + ' gece</title></rect>';
+    }
+    s += '<text x="' + cx + '" y="' + (H - 3) + '" text-anchor="middle"' + (i === pk ? ' class="val"' : '') + ' style="font-size:9.5px">' + MONTHS[i] + '</text>';
+  });
+  return s + '</svg>';
+}
+
+function drawCard() {
+  var id = S.sel || (S.view !== 'eu' ? S.view : null), el = $('card'), m = VIEW.m;
+  if (!id) {
+    el.innerHTML = '<h2>Avrupa</h2><div class="meta">Ülke düzeyi · ' + VIEW.have + ' ülkede ' + esc(m.label.toLowerCase()) + ' verisi var</div>' +
+      '<div class="sec" style="border-top:0;margin-top:10px;padding-top:0"><div class="empty">Haritada bir ülkeye tıklayın veya soldaki sıralamadan seçin. Ülkenin NUTS3 bölgeleri ve ayrıntıları burada görünür.</div></div>';
+    return;
+  }
+  var r = D.regions[id], s = D.series[id], v = m.f(s, S.yi);
+  var inView = VIEW.rank[id], total = VIEW.have;
+  var h = '<h2>' + esc(shortName(r.n)) + '</h2><div class="meta">' + LEVEL_NAME[r.l] + ' · ' + id + (r.l ? ' · ' + esc(D.regions[r.c].n) : '') + '</div>';
+  h += '<div class="big">' + (v == null ? '<span class="none">veri yok</span>' : '<span class="num">' + fmt(m, v, true) + '</span><span class="unit">' + (m.kind === 'pct' ? 'toplam gecenin payı' : m.unit) + '</span>') +
+    (inView && S.view !== 'eu' ? '<span class="rank">' + (r.l === 0 ? '' : 'sıra ' + inView + ' / ' + total) + '</span>' : '') + '</div>';
+  h += '<div class="meta" style="margin-top:4px">' + esc(m.label) + ' · ' + YEARS[S.yi] + '</div>';
+  var tv = YEARS.map(function (y, i) { return m.f(s, i); });
+  h += '<div class="sec"><h3>Yıllara göre <span>' + esc(m.label) + '</span></h3>' + barChart(tv, YEARS, S.yi, m) + '</div>';
+  var mo = D.monthly[id] && D.monthly[id][String(YEARS[S.yi])];
+  h += '<div class="sec"><h3>Aylara göre konaklama gecesi <span>' + YEARS[S.yi] + '</span></h3>' +
+    (mo ? monthChart(mo) : '<div class="empty">Bu bölge için ' + YEARS[S.yi] + ' aylık veri yok.</div>') + '</div>';
+  h += '<div class="sec"><h3>Tüm göstergeler <span>' + YEARS[S.yi] + '</span></h3><table class="ind">';
+  METRICS.concat(EXTRA_ROWS).forEach(function (mm) {
+    var x = mm.f(s, S.yi), cur = mm.key === m.key;
+    h += '<tr' + (cur ? ' class="cur"' : '') + '><td>' + mm.label + '</td><td>' + (x == null ? '<span class="na">veri yok</span>' : fmt(mm, x, true) + (mm.kind === 'pct' ? '' : ' <span style="color:var(--ink-3)">' + mm.unit + '</span>')) + '</td></tr>';
+  });
+  h += '</table></div>';
+  el.innerHTML = h;
+}
+
+})();
+</script>
+
+</body></html>
