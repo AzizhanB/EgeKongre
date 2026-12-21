@@ -1,0 +1,1342 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Avrupa turizm haritası</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="Avrupa ve Türkiye'de turizm yoğunluğunu ülke düzeyinden NUTS3 bölgelerine kadar gösteren etkileşimli koroplet harita ve üç analiz: NUTS2 bölgeleri için kişi başı ve km² başına gecelemeyi karşılaştıran çok boyutlu turizm baskısı balon grafiği, öne çıkan destinasyonların 2021-2025 geceleme ve büyüme endeksi çizgileri, en yoğun 25 bölgenin aylık geceleme payları ve Gini katsayısıyla mevsimsellik ısı haritası. Sarıdan koyu kırmızıya renk skalası, Eurostat verisi.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+/* Atlas levhası: açık mavi deniz, açık gri kapsam dışı kara, sarıdan koyu kırmızıya sıralı palet; Türkiye yeşil, Avrupa diğer renkler. Sekmeli dört görünüm. */
+:root {
+  --bg: #f4f6f9;
+  --surface: #ffffff;
+  --ink: #16181d;
+  --ink-2: #4a505c;
+  --ink-3: #6c7280;
+  --line: #dde1e8;
+  --sea: #dde7f0;
+  --out: #eef1f4;
+  --out-line: #ccd3dc;
+  --context: #cfd5de;
+  --nodata: #eceef1;
+  --nodata-line: #a9b0bc;
+  --reg-stroke: #6b5450;
+  --bub-edge: rgba(40,30,30,.55);
+  --halo: rgba(255,255,255,.92);
+  --accent: #b3261e;
+  --on-accent: #ffffff;
+  --bar-hi: #c42b28;
+  --bar-mute: #ecdcd8;
+  --cell-edge: rgba(120,60,50,.16);
+  --anno-bg: #fff3ec; --anno-line: #f3b79c; --anno-ink: #8a1c12;
+  --r1: #ffffb2; --r2: #fed976; --r3: #feb24c; --r4: #fd8d3c; --r5: #fc4e2a; --r6: #e31a1c; --r7: #b10026;
+  --on1: #16181d; --on2: #16181d; --on3: #16181d; --on4: #16181d; --on5: #16181d; --on6: #ffffff; --on7: #ffffff;
+  --vh1: rgba(255,255,255,.7); --vh2: rgba(255,255,255,.7); --vh3: rgba(255,255,255,.7); --vh4: rgba(255,255,255,.7);
+  --vh5: rgba(255,255,255,.7); --vh6: rgba(90,10,10,.6); --vh7: rgba(90,10,10,.6);
+  --g1: #0b6b4b; --g2: #10b981;
+  --e1: #b4530f; --e2: #1d4fd8; --e3: #7c3aed; --e4: #d97706; --e5: #ea580c; --e6: #0284c7; --e7: #be123c; --e8: #57534e;
+  --font-display: "Space Grotesk", "Inter", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e1116; --surface: #171a21; --ink: #eef0f3; --ink-2: #aab0bb; --ink-3: #868d99;
+    --line: #2a2f38; --sea: #0f151d; --out: #1d222a; --out-line: #2c333d; --context: #2a3039;
+    --nodata: #21262e; --nodata-line: #4b5360; --reg-stroke: #0e1116; --bub-edge: rgba(0,0,0,.6);
+    --halo: rgba(14,17,22,.86); --accent: #f0756a; --on-accent: #1b0e0d;
+    --bar-hi: #e2564b; --bar-mute: #3a3032; --cell-edge: rgba(255,255,255,.06);
+    --anno-bg: #2a1b1a; --anno-line: #7a3a2f; --anno-ink: #fca591;
+    --g1: #34d399; --g2: #a7f3d0;
+    --e1: #f0a35a; --e2: #7b9bff; --e3: #b69cff; --e4: #f5b13d; --e5: #ff8a50; --e6: #4cc3f5; --e7: #fb7185; --e8: #b8b2ad;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0e1116; --surface: #171a21; --ink: #eef0f3; --ink-2: #aab0bb; --ink-3: #868d99;
+  --line: #2a2f38; --sea: #0f151d; --out: #1d222a; --out-line: #2c333d; --context: #2a3039;
+  --nodata: #21262e; --nodata-line: #4b5360; --reg-stroke: #0e1116; --bub-edge: rgba(0,0,0,.6);
+  --halo: rgba(14,17,22,.86); --accent: #f0756a; --on-accent: #1b0e0d;
+  --bar-hi: #e2564b; --bar-mute: #3a3032; --cell-edge: rgba(255,255,255,.06);
+  --anno-bg: #2a1b1a; --anno-line: #7a3a2f; --anno-ink: #fca591;
+  --g1: #34d399; --g2: #a7f3d0;
+  --e1: #f0a35a; --e2: #7b9bff; --e3: #b69cff; --e4: #f5b13d; --e5: #ff8a50; --e6: #4cc3f5; --e7: #fb7185; --e8: #b8b2ad;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font: 14px/1.45 var(--font-body);
+  padding-block: 16px 28px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+[hidden] { display: none !important; }
+button, select { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.page { max-width: 1480px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+
+.site { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 20px; }
+.brand { display: flex; align-items: center; gap: 9px; font: 600 15px var(--font-display); color: var(--ink-2); letter-spacing: .01em; }
+.brand .mark { width: 16px; height: 16px; border-radius: 4px; background: linear-gradient(135deg, var(--r2) 0 30%, var(--r5) 30% 65%, var(--r7) 65%); }
+.tabs { display: flex; gap: 2px; overflow-x: auto; max-width: 100%; padding: 3px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; scrollbar-width: none; }
+.tabs a { white-space: nowrap; padding: 7px 13px; border-radius: 7px; text-decoration: none; color: var(--ink-2); font-weight: 500; }
+.tabs a:hover { color: var(--ink); background: var(--bg); }
+.tabs a[aria-current="page"] { background: var(--accent); color: var(--on-accent); }
+.view { display: flex; flex-direction: column; gap: 14px; }
+.vhead { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 24px; }
+h1 { margin: 0; font: 700 26px/1.15 var(--font-display); letter-spacing: -.01em; text-wrap: balance; }
+.sub { margin: 6px 0 0; color: var(--ink-2); max-width: 90ch; font-size: 15px; }
+.crumbs { display: flex; align-items: center; gap: 8px; color: var(--ink-2); font-size: 13px; min-height: 30px; flex-wrap: wrap; }
+.crumbs button { border: 1px solid var(--line); background: var(--surface); border-radius: 6px; padding: 4px 10px; cursor: pointer; }
+.crumbs button:hover { border-color: var(--accent); color: var(--accent); }
+.crumbs strong { color: var(--ink); font-weight: 600; }
+
+.toolbar { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: flex-end; padding: 12px 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
+.field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.field > label, .field > .lbl { font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); font-weight: 500; }
+select { appearance: none; background: var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%237a8494' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 10px center; border: 1px solid var(--line); border-radius: 8px; padding: 7px 30px 7px 10px; min-width: 230px; max-width: 100%; cursor: pointer; }
+.seg { display: inline-flex; flex-wrap: wrap; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--bg); }
+.seg button { border: 0; background: transparent; padding: 7px 12px; cursor: pointer; font-variant-numeric: tabular-nums; border-right: 1px solid var(--line); }
+.seg button:last-child { border-right: 0; }
+.seg button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); font-weight: 600; }
+.seg button:disabled { opacity: .45; cursor: not-allowed; }
+.metric-desc { flex: 1 1 280px; margin: 0; color: var(--ink-2); font-size: 13px; min-width: 0; }
+.btn { border: 1px solid var(--accent); background: transparent; color: var(--accent); border-radius: 6px; padding: 6px 12px; cursor: pointer; }
+.btn:hover { background: var(--accent); color: var(--on-accent); }
+
+/* harita */
+.layout { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 14px; align-items: start; }
+.map-card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; min-width: 0; }
+.notice { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; padding: 9px 14px; background: var(--bg); border-bottom: 1px solid var(--line); color: var(--ink-2); font-size: 13px; }
+.notice button { border: 1px solid var(--accent); background: transparent; color: var(--accent); border-radius: 6px; padding: 3px 10px; cursor: pointer; }
+.notice button:hover { background: var(--accent); color: var(--on-accent); }
+.map-box { position: relative; height: clamp(440px, calc(100vh - 300px), 800px); background: var(--sea); }
+svg#map { width: 100%; height: 100%; display: block; touch-action: pan-y; }
+.out { fill: var(--out); stroke: var(--out-line); stroke-width: .5px; vector-effect: non-scaling-stroke; }
+.out.nd { fill: url(#nodata-hatch); stroke: var(--reg-stroke); stroke-width: .7px; }
+.ctx { fill: var(--context); stroke: var(--surface); stroke-width: .5px; vector-effect: non-scaling-stroke; }
+.ctx.link { cursor: pointer; }
+.ctx.link:hover { fill: var(--nodata-line); }
+.reg { stroke: var(--reg-stroke); stroke-width: .7px; vector-effect: non-scaling-stroke; cursor: pointer; transition: fill .25s; }
+.reg.nd { fill: url(#nodata-hatch); }
+.reg.c1 { fill: var(--r1); } .reg.c2 { fill: var(--r2); } .reg.c3 { fill: var(--r3); } .reg.c4 { fill: var(--r4); }
+.reg.c5 { fill: var(--r5); } .reg.c6 { fill: var(--r6); } .reg.c7 { fill: var(--r7); }
+.reg.hl { stroke: var(--ink); stroke-width: 1.8px; }
+.reg.sel { stroke: var(--ink); stroke-width: 2.6px; }
+.lab { font: 500 10.5px var(--font-body); fill: var(--ink); paint-order: stroke; stroke: var(--halo); stroke-width: 3px; stroke-linejoin: round; pointer-events: none; text-anchor: middle; }
+.vlab { font: 700 12px var(--font-body); text-anchor: middle; pointer-events: none; font-variant-numeric: tabular-nums; paint-order: stroke; stroke-width: 2.6px; stroke-linejoin: round; }
+.vlab.v1 { fill: var(--on1); stroke: var(--vh1); } .vlab.v2 { fill: var(--on2); stroke: var(--vh2); } .vlab.v3 { fill: var(--on3); stroke: var(--vh3); }
+.vlab.v4 { fill: var(--on4); stroke: var(--vh4); } .vlab.v5 { fill: var(--on5); stroke: var(--vh5); } .vlab.v6 { fill: var(--on6); stroke: var(--vh6); }
+.vlab.v7 { fill: var(--on7); stroke: var(--vh7); }
+.co-line { stroke: var(--ink-2); stroke-width: 1; fill: none; }
+.co-box { fill: var(--surface); stroke: var(--ink-3); stroke-width: 1; }
+.co-txt { font: 700 12px var(--font-body); fill: var(--ink); font-variant-numeric: tabular-nums; }
+.deco text { font: 700 12px var(--font-body); fill: var(--ink); }
+.deco line, .deco path.sb { stroke: var(--ink); stroke-width: 2; fill: none; }
+.loading { position: absolute; inset: 0; display: grid; place-items: center; color: var(--ink-2); background: var(--sea); }
+.map-legend { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; font-size: 12.5px; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.map-legend.ov { position: absolute; top: 12px; right: 12px; max-width: 290px; box-shadow: 0 4px 14px rgba(0,0,0,.08); }
+.map-legend .lt { font: 700 13px var(--font-display); text-align: center; margin-bottom: 4px; line-height: 1.25; }
+.lrow { display: flex; align-items: center; gap: 9px; font-variant-numeric: tabular-nums; }
+.lsw { width: 28px; height: 13px; border-radius: 2px; box-shadow: inset 0 0 0 1px var(--cell-edge); flex: none; }
+.lsw.hatch { background: repeating-linear-gradient(45deg, var(--nodata) 0 3px, var(--nodata-line) 3px 4px); box-shadow: inset 0 0 0 1px var(--nodata-line); }
+.legend-strip { padding: 10px 14px 12px; border-top: 1px solid var(--line); }
+.legend-strip .map-legend { border: 0; padding: 0; }
+.src { margin: 0; font-size: 12px; color: var(--ink-3); line-height: 1.55; }
+.map-card .src { padding: 8px 14px 10px; border-top: 1px solid var(--line); }
+
+.side { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.card, .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px; min-width: 0; }
+.panel { padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+.card h2 { margin: 0; font: 600 18px/1.2 var(--font-display); text-wrap: balance; }
+.card .meta { color: var(--ink-3); font-size: 12px; margin-top: 2px; }
+.big { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 8px; margin-top: 12px; }
+.big .num { font: 700 30px/1 var(--font-display); font-variant-numeric: tabular-nums; letter-spacing: -.01em; }
+.big .unit { color: var(--ink-2); font-size: 13px; }
+.big .rank { margin-left: auto; font-size: 12px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.big .none { font: 600 20px var(--font-display); color: var(--ink-3); }
+.sec { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); }
+.sec h3 { margin: 0 0 6px; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); font-weight: 500; display: flex; justify-content: space-between; gap: 8px; }
+.sec h3 span { text-transform: none; letter-spacing: 0; }
+.chart { width: 100%; height: auto; display: block; overflow: visible; }
+.chart text { font: 10.5px var(--font-body); fill: var(--ink-2); font-variant-numeric: tabular-nums; }
+.chart text.val { fill: var(--ink); font-weight: 600; }
+.empty { color: var(--ink-3); font-size: 13px; padding: 4px 0; }
+table.ind { width: 100%; border-collapse: collapse; font-size: 13px; }
+table.ind td { padding: 4px 0; border-bottom: 1px solid var(--line); }
+table.ind tr:last-child td { border-bottom: 0; }
+table.ind td:last-child { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+table.ind tr.cur td:first-child { font-weight: 600; }
+table.ind .na { color: var(--ink-3); font-style: italic; }
+.rank-card { padding-bottom: 6px; }
+.rank-card h2 { font-size: 15px; }
+.rank-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 8px; }
+.rank-head .cnt { font-size: 12px; color: var(--ink-3); }
+.ranklist { max-height: 360px; overflow: auto; margin: 0 -6px; padding: 0 6px; }
+.row { display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; gap: 8px; align-items: center; width: 100%; text-align: left; border: 0; background: transparent; padding: 5px 4px; border-radius: 6px; cursor: pointer; }
+.row:hover, .row.hl { background: var(--bg); }
+.row.sel { background: var(--bg); box-shadow: inset 2px 0 0 var(--accent); }
+.row .rk { color: var(--ink-3); font-size: 12px; font-variant-numeric: tabular-nums; text-align: right; }
+.row .nm { min-width: 0; }
+.row .nm b { display: block; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.row .bar { display: block; height: 4px; border-radius: 2px; background: var(--bar-hi); margin-top: 3px; min-width: 2px; }
+.row .vv { font-size: 13px; font-variant-numeric: tabular-nums; }
+.row.na { color: var(--ink-3); }
+.row.na .vv { font-style: italic; font-size: 12px; }
+
+/* analiz grafikleri */
+.viz-box { position: relative; min-width: 0; }
+.scroll-x { overflow-x: auto; margin: 0 -16px; padding: 0 16px; }
+.viz { display: block; overflow: visible; }
+.viz text { font-family: var(--font-body); fill: var(--ink-2); font-variant-numeric: tabular-nums; }
+.viz .tick { font-size: 12px; }
+.viz .ttl { font: 700 13px var(--font-body); fill: var(--ink); }
+.viz .grid line { stroke: var(--line); stroke-dasharray: 2 3; }
+.viz .axis { stroke: var(--ink-3); stroke-width: 1; }
+.viz .med { stroke: var(--ink-3); stroke-dasharray: 6 4; stroke-width: 1.3; }
+.panels2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+.ptitle { margin: 0 0 6px; font: 700 16px var(--font-display); text-align: center; text-wrap: balance; }
+.keys { display: flex; flex-wrap: wrap; gap: 10px 28px; align-items: center; font-size: 12.5px; color: var(--ink-2); }
+.keys .grad { width: 220px; height: 12px; border-radius: 2px; }
+.keys .kg { display: flex; flex-direction: column; gap: 3px; }
+.keys .kt { display: flex; justify-content: space-between; font-size: 11px; font-variant-numeric: tabular-nums; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { display: inline-flex; align-items: center; gap: 7px; padding: 3px 4px 3px 9px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); font-size: 13px; max-width: 100%; }
+.chip.tr { font-weight: 600; }
+.chip span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.chip button { border: 0; background: transparent; cursor: pointer; width: 22px; height: 22px; border-radius: 50%; color: var(--ink-3); line-height: 1; flex: none; }
+.chip button:hover { background: var(--bg); color: var(--ink); }
+details.dt { border-top: 1px solid var(--line); padding-top: 10px; }
+details.dt summary { cursor: pointer; color: var(--ink-2); font-weight: 500; font-size: 13px; }
+details.dt[open] summary { margin-bottom: 8px; }
+.tbl-wrap { overflow-x: auto; max-height: 520px; overflow-y: auto; }
+table.dtable { border-collapse: collapse; width: 100%; font-size: 12.5px; font-variant-numeric: tabular-nums; }
+table.dtable th { position: sticky; top: 0; background: var(--surface); text-align: right; font-weight: 500; color: var(--ink-3); font-size: 11.5px; padding: 6px 8px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+table.dtable td { text-align: right; padding: 5px 8px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+table.dtable th.l, table.dtable td.l { text-align: left; }
+table.dtable tr.tr td.l { box-shadow: inset 3px 0 0 var(--g1); font-weight: 600; }
+table.dtable .cn { color: var(--ink-3); font-size: 11px; margin-left: 6px; }
+table.dtable .na { color: var(--ink-3); font-style: italic; }
+.lnk { border: 0; background: none; padding: 0; text-align: left; cursor: pointer; color: var(--ink); font: inherit; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
+.lnk:hover { text-decoration-color: var(--accent); color: var(--accent); }
+
+.tip { position: fixed; z-index: 50; pointer-events: none; background: var(--ink); color: var(--surface); padding: 8px 10px; border-radius: 8px; font-size: 12.5px; max-width: 300px; box-shadow: 0 6px 20px rgba(0,0,0,.22); }
+.tip b { display: block; font-size: 13px; }
+.tip .t2 { opacity: .75; }
+.tip .t3 { margin-top: 4px; font-variant-numeric: tabular-nums; }
+.tip .tl { display: flex; justify-content: space-between; gap: 14px; font-variant-numeric: tabular-nums; align-items: center; }
+.tip .tl em { font-style: normal; opacity: .85; display: flex; align-items: center; gap: 6px; }
+.foot { color: var(--ink-3); font-size: 12px; line-height: 1.55; max-width: 120ch; }
+.foot p { margin: 0 0 6px; }
+
+@media (max-width: 1080px) {
+  .layout { grid-template-columns: minmax(0, 1fr); }
+  .map-box { height: clamp(380px, 62vh, 620px); }
+  .ranklist { max-height: 300px; }
+  .panels2 { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 560px) {
+  h1 { font-size: 21px; }
+  .sub { font-size: 14px; }
+  .tabs { flex-wrap: wrap; width: 100%; }
+  .tabs a { flex: 1 1 40%; text-align: center; padding: 7px 8px; }
+  select { min-width: 0; width: 100%; }
+  .field.grow { flex: 1 1 100%; }
+  .seg button { padding: 7px 9px; }
+  .panel { padding: 14px; }
+  .scroll-x { margin: 0 -14px; padding: 0 14px; }
+}
+@media (prefers-reduced-motion: reduce) { .reg { transition: none; } }
+</style>
+
+<div class="page">
+  <header class="site">
+    <div class="brand"><span class="mark" aria-hidden="true"></span>Avrupa turizm haritası</div>
+    <nav class="tabs" aria-label="Görünümler">
+      <a href="#harita" id="tab-harita" data-v="harita">Yoğunluk haritası</a>
+      <a href="#baski" data-v="baski">Turizm baskısı</a>
+      <a href="#gelisim" data-v="gelisim">Zamansal gelişim</a>
+      <a href="#mevsim" data-v="mevsim">Mevsimsellik</a>
+    </nav>
+  </header>
+
+  <!-- 1. HARİTA -->
+  <section class="view" id="v-harita">
+    <div class="vhead">
+      <div>
+        <h1 id="map-title">Avrupa ve Türkiye'de Turizm Yoğunluğu Haritası (2025)</h1>
+        <p class="sub" id="map-sub">Yerleşik nüfus başına toplam turist geceleme sayısı (NUTS 0 ülke düzeyi, 7'li yüzdelik dilim / quantile sınıflama)</p>
+      </div>
+      <div class="crumbs" id="crumbs"></div>
+    </div>
+    <div class="toolbar">
+      <div class="field grow">
+        <label for="metric">Gösterge</label>
+        <select id="metric"></select>
+      </div>
+      <div class="field">
+        <span class="lbl" id="yl">Yıl</span>
+        <div class="seg" id="years" role="group" aria-labelledby="yl"></div>
+      </div>
+      <div class="field">
+        <span class="lbl" id="ll">Bölge düzeyi</span>
+        <div class="seg" id="levels" role="group" aria-labelledby="ll">
+          <button type="button" data-l="3" aria-pressed="true">NUTS3</button>
+          <button type="button" data-l="2" aria-pressed="false">NUTS2</button>
+        </div>
+      </div>
+      <p class="metric-desc" id="mdesc"></p>
+    </div>
+    <div class="layout">
+      <div class="map-card">
+        <div class="notice" id="notice" hidden></div>
+        <div class="map-box" id="mapbox">
+          <svg id="map" role="img" aria-label="Avrupa ve Türkiye haritası. Ülkelere ve bölgelere tıklanabilir; sağdaki liste aynı verinin tablo görünümüdür.">
+            <defs>
+              <pattern id="nodata-hatch" patternUnits="userSpaceOnUse" width="5" height="5">
+                <rect width="5" height="5" fill="var(--nodata)"/>
+                <line x1="0" y1="0" x2="0" y2="5" stroke="var(--nodata-line)" stroke-width="1.4"/>
+              </pattern>
+            </defs>
+            <g id="world"><g id="gout"></g><g id="gctx"></g><g id="greg"></g></g>
+            <g id="glab"></g>
+            <g id="gdeco" class="deco"></g>
+          </svg>
+          <div class="map-legend ov" id="legend-ov" hidden></div>
+          <div class="loading" id="loading">Harita ve veriler yükleniyor…</div>
+        </div>
+        <div class="legend-strip" id="legend-strip" hidden></div>
+        <p class="src" id="map-src"></p>
+      </div>
+      <aside class="side">
+        <section class="card" id="card" aria-live="polite"></section>
+        <section class="card rank-card">
+          <div class="rank-head"><h2 id="rank-title">Sıralama</h2><span class="cnt" id="rank-cnt"></span></div>
+          <div class="ranklist" id="ranklist"></div>
+        </section>
+      </aside>
+    </div>
+  </section>
+
+  <!-- 2. TURİZM BASKISI -->
+  <section class="view" id="v-baski" hidden>
+    <div class="vhead">
+      <div>
+        <h1 id="p-title">Çok Boyutlu Turizm Baskısı Analizi: NUTS 2 Bölgeleri (2025)</h1>
+        <p class="sub" id="p-sub"></p>
+      </div>
+    </div>
+    <div class="toolbar">
+      <div class="field">
+        <span class="lbl" id="pyl">Yıl</span>
+        <div class="seg" id="p-years" role="group" aria-labelledby="pyl"></div>
+      </div>
+      <p class="metric-desc">Bir balonun üstüne gelince değerleri görünür, tıklayınca bölge haritada açılır.</p>
+    </div>
+    <div class="panel">
+      <div class="viz-box" id="bubble"></div>
+      <div class="keys" id="p-keys" hidden></div>
+      <p class="src" id="p-src"></p>
+      <details class="dt"><summary id="p-dt-sum">Veri tablosu</summary><div class="tbl-wrap"><table class="dtable" id="p-table"></table></div></details>
+    </div>
+  </section>
+
+  <!-- 3. ZAMANSAL GELİŞİM -->
+  <section class="view" id="v-gelisim" hidden>
+    <div class="vhead">
+      <div>
+        <h1>Öne Çıkan Avrupa ve Türkiye Destinasyonlarının Zamansal Gelişimi (2021–2025)</h1>
+        <p class="sub">Yeşil eğriler Türkiye NUTS 2 bölgelerini, diğer renkler yüksek baskılı Avrupa bölgelerini temsil eder.</p>
+      </div>
+    </div>
+    <div class="toolbar">
+      <div class="field grow">
+        <label for="g-add">Destinasyon ekle</label>
+        <select id="g-add"></select>
+      </div>
+      <button type="button" class="btn" id="g-reset">Varsayılan seçime dön</button>
+      <p class="metric-desc">Çizginin üstünde gezinince o yılın değerleri görünür.</p>
+    </div>
+    <div class="panel">
+      <div class="chips" id="g-chips" aria-label="Seçili destinasyonlar"></div>
+      <div class="panels2">
+        <div class="viz-box"><h2 class="ptitle">A) Toplam Geceleme Sayısı (Milyon)</h2><div id="g-a"></div></div>
+        <div class="viz-box"><h2 class="ptitle">B) Büyüme / Toparlanma Endeksi (2021 = 100)</h2><div id="g-b"></div></div>
+      </div>
+      <p class="src">Kaynak: Eurostat (tour_occ_nin2, toplam geceleme). Not: Yıllık veri dosyasında 2020 yılı bulunmadığından seri 2021–2025 dönemini kapsar.</p>
+      <details class="dt"><summary>Veri tablosu</summary><div class="tbl-wrap"><table class="dtable" id="g-table"></table></div></details>
+    </div>
+  </section>
+
+  <!-- 4. MEVSİMSELLİK -->
+  <section class="view" id="v-mevsim" hidden>
+    <div class="vhead">
+      <div>
+        <h1 id="m-title">En Yoğun 25 Avrupa NUTS 2 Bölgesinde Mevsimsel Yoğunlaşma (2025)</h1>
+        <p class="sub">Aylık geceleme payları (yıllık toplamın %'si), en yüksek mevsimsellikten (Gini) yıl boyu dengeli dağılıma doğru sıralı</p>
+      </div>
+    </div>
+    <div class="toolbar">
+      <div class="field">
+        <span class="lbl" id="myl">Yıl</span>
+        <div class="seg" id="m-years" role="group" aria-labelledby="myl"></div>
+      </div>
+      <p class="metric-desc">Hücrenin üstüne gelince o ayın geceleme sayısı görünür.</p>
+    </div>
+    <div class="panel">
+      <div class="scroll-x"><div class="viz-box" id="heat"></div></div>
+      <p class="src" id="m-src"></p>
+    </div>
+  </section>
+
+  <div class="foot">
+    <p><b>Kapsam.</b> Geceleme, oteller, tatil amaçlı kısa süreli konaklama ve kamp alanlarının (NACE I551–I553) kayıtlarıdır ve gecenin geçirildiği bölgede sayılır. Oranlar aynı yılın 1 Ocak nüfusu ve yüz ölçümüyle hesaplanır. Bazı değerler Eurostat tarafından tahmin veya geçici olarak işaretlenmiştir. Veri olmayan alanlar taramalı gri görünür. NUTS sınıflaması 2024'te değiştiği için eski kodlarla yayımlanan bazı bölgeler 2021–2023'te NUTS3 haritasında veri yok görünür. Kanarya Adaları ile Fransa'nın denizaşırı bölgeleri haritada çizilmez ama analizlere dahildir.</p>
+    <p><b>Sınırlar.</b> © EuroGeographics, GISCO NUTS 2024 ve ülke sınırları, Nuts2json sadeleştirmesi.</p>
+  </div>
+</div>
+<div class="tip" id="tip" hidden></div>
+
+<script src="vendor/d3.min.js"></script>
+<script>
+(function () {
+'use strict';
+
+/* ================= ortak ================= */
+const MONTHS = ['Oca','Şub','Mar','Nis','May','Haz','Tem','Ağu','Eyl','Eki','Kas','Ara'];
+const MONTHS_L = ['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
+const LEVEL_NAME = { 0: 'Ülke', 2: 'NUTS2', 3: 'NUTS3' };
+const VIEWS = ['harita', 'baski', 'gelisim', 'mevsim'];
+const EU_PTS = [];
+[-25, -10, 10, 30, 45].forEach(lo => [34, 40, 52, 60, 67, 71].forEach(la => EU_PTS.push([lo, la])));
+const EXT = { NO: [[3.5, 57.8], [31.5, 71.3]], PT: [[-9.7, 36.9], [-6.1, 42.2]] };
+
+const nfInt = new Intl.NumberFormat('tr-TR', { maximumFractionDigits: 0 });
+const nf1 = new Intl.NumberFormat('tr-TR', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const nf2 = new Intl.NumberFormat('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const nfC = new Intl.NumberFormat('tr-TR', { notation: 'compact', maximumFractionDigits: 1 });
+const nfT = new Intl.NumberFormat('tr-TR', { maximumFractionDigits: 2 });
+
+const $ = id => document.getElementById(id);
+function g(s, k, yi) { const a = s && s[k]; return a && a[yi] != null ? a[yi] : null; }
+function div(a, b) { return a != null && b != null && b > 0 ? a / b : null; }
+function esc(s) { return String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
+function fmtRatio(v) { return v >= 100 ? nfInt.format(v) : v >= 10 ? nf1.format(v) : nf2.format(v); }
+function fmtCount(v, full) { return full || Math.abs(v) < 10000 ? nfInt.format(v) : nfC.format(v); }
+function mil(v) { return nf1.format(v / 1e6) + 'M'; }
+function pct(v) { return '%' + nf1.format(v); }
+function shortName(id) {
+  const r = D.regions[id];
+  let n = r.n.split('/')[0].trim();
+  if (r.c !== 'TR') n = n.split(',')[0].trim();
+  return n.replace(/^Provincia Autonoma di /, '').replace(/^Região Autónoma d[aeo]s? /, '');
+}
+const ABBR = { FRJ1: 'Languedoc-Rouss.', FRL0: 'PACA', DE80: 'Mecklenburg-Vorp.', ES52: 'C. Valenciana', ITH1: 'P.A. Bolzano/Bozen',
+  ITH2: 'P.A. Trento', ES30: 'Madrid', FR10: 'Ile de France', ITC2: "Valle d'Aosta", PT30: 'Madeira', PT20: 'Açores' };
+function abbr(id) { if (ABBR[id]) return ABBR[id]; const n = shortName(id); return n.length > 22 ? n.slice(0, 20).trim() + '.' : n; }
+function countryName(id) { const c = D.regions[id].c; return D.regions[c] ? D.regions[c].n : c; }
+function debounce(fn, ms) { let t; return function () { clearTimeout(t); t = setTimeout(fn, ms); }; }
+function cssVar(n) { return getComputedStyle(document.documentElement).getPropertyValue(n).trim(); }
+function ramp7() { return [1, 2, 3, 4, 5, 6, 7].map(i => cssVar('--r' + i)); }
+function contScale(lo, hi) {
+  const cols = ramp7();
+  return d3.scaleLinear().domain(cols.map((c, i) => lo + (hi - lo) * i / 6)).range(cols).interpolate(d3.interpolateLab).clamp(true);
+}
+function inkOn(col) { return d3.lab(col).l > 56 ? '#16181d' : '#ffffff'; }
+function gradDef(id, vertical) {
+  const cols = ramp7();
+  return '<linearGradient id="' + id + '" x1="0" y1="' + (vertical ? 1 : 0) + '" x2="' + (vertical ? 0 : 1) + '" y2="0">' +
+    cols.map((c, i) => '<stop offset="' + (i / 6 * 100) + '%" stop-color="' + c + '"/>').join('') + '</linearGradient>';
+}
+function svgPoint(svgEl, e) { const pt = svgEl.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY; return pt.matrixTransform(svgEl.getScreenCTM().inverse()); }
+
+const tipEl = () => $('tip');
+function showTipAt(cx, cy, html) {
+  const tip = tipEl(); tip.innerHTML = html; tip.hidden = false;
+  let x = cx + 14, y = cy + 14; const w = tip.offsetWidth, h = tip.offsetHeight;
+  if (x + w > window.innerWidth - 8) x = cx - w - 14;
+  if (y + h > window.innerHeight - 8) y = cy - h - 14;
+  tip.style.left = Math.max(8, x) + 'px'; tip.style.top = Math.max(8, y) + 'px';
+}
+function hideTip() { tipEl().hidden = true; }
+
+function makeSeg(el, items, isOn, onPick) {
+  el.innerHTML = '';
+  items.forEach(it => {
+    const b = document.createElement('button'); b.type = 'button'; b.textContent = it.label; b.dataset.v = it.v;
+    b.addEventListener('click', () => onPick(it.v));
+    el.appendChild(b);
+  });
+  return () => el.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', isOn(b.dataset.v) ? 'true' : 'false'));
+}
+
+/* ================= veri ================= */
+let D, YEARS, FE = {}, N0IDS = [], BYC = {}, N2IDS = [], OUTF = [];
+let CUR = 'harita';
+
+Promise.all(['data/data.json', 'data/nutsrg_0.json', 'data/nutsrg_2.json', 'data/nutsrg_3.json', 'data/context.json'].map(u =>
+  fetch(u).then(r => { if (!r.ok) throw new Error(u); return r.json(); })
+)).then(res => {
+  D = res[0]; YEARS = D.years;
+  [res[1], res[2], res[3]].forEach(gj => gj.features.forEach(f => { FE[f.properties.id] = f; }));
+  OUTF = res[4].features.map(f => { const id = 'X-' + f.properties.id; FE[id] = f; return id; });
+  Object.keys(D.regions).forEach(id => {
+    const r = D.regions[id];
+    if (r.l === 0) { N0IDS.push(id); return; }
+    (BYC[r.c] = BYC[r.c] || { 2: [], 3: [] })[r.l].push(id);
+    if (r.l === 2 && D.series[id]) N2IDS.push(id);
+  });
+  buildMapControls(); buildPressureControls(); buildGrowthControls(); buildSeasonControls();
+  $('loading').hidden = true;
+  setupProjection();
+  route(false);
+  window.addEventListener('resize', debounce(() => { if (CUR === 'harita') { setupProjection(); renderMap(false); } else renderView(CUR); }, 150));
+  window.addEventListener('hashchange', () => route(true));
+  const mq = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)');
+  if (mq && mq.addEventListener) mq.addEventListener('change', () => renderView(CUR));
+  new MutationObserver(() => renderView(CUR)).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Escape' || CUR !== 'harita') return;
+    if (S.sel && S.sel !== S.view) { S.sel = S.view; renderMap(false); } else if (S.view !== 'eu') goEurope();
+  });
+}).catch(e => { $('loading').textContent = 'Veriler yüklenemedi: ' + e.message; });
+
+/* ================= yönlendirme ================= */
+function route(animate) {
+  const h = (location.hash || '').replace('#', '');
+  const up = h.toUpperCase();
+  let v = 'harita';
+  if (VIEWS.indexOf(h) > 0) v = h;
+  else if (up.length === 2 && D.regions[up] && D.regions[up].l === 0 && D.series[up]) {
+    const was = S.view;
+    S.view = up;
+    if (!S.sel || !D.regions[S.sel] || D.regions[S.sel].c !== up) S.sel = up;
+    animate = animate && CUR === 'harita' && was !== up;
+  } else { S.view = 'eu'; S.sel = null; }
+  const prev = CUR; CUR = v;
+  VIEWS.forEach(n => { $('v-' + n).hidden = n !== v; });
+  document.querySelectorAll('.tabs a').forEach(a => {
+    if (a.dataset.v === v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+  });
+  hideTip();
+  if (v === 'harita') { setupProjection(); renderMap(animate && prev === 'harita'); }
+  else renderView(v);
+  syncMapTab();
+}
+function renderView(v) {
+  if (!D) return;
+  if (v === 'harita') renderMap(false);
+  else if (v === 'baski') renderPressure();
+  else if (v === 'gelisim') renderGrowth();
+  else if (v === 'mevsim') renderSeason();
+}
+function syncMapTab() { $('tab-harita').setAttribute('href', '#' + (S.view === 'eu' ? 'harita' : S.view)); }
+function setHashQuiet(h) {
+  try { history.replaceState(null, '', h ? '#' + h : location.pathname + location.search); } catch (e) { /* çerçeve izin vermezse */ }
+}
+function openOnMap(id, yi) {
+  const r = D.regions[id]; if (!r || !FE[id]) return;
+  S.level = r.l; S.sel = id; if (yi != null) S.yi = yi;
+  if (location.hash.replace('#', '') === r.c) route(false); else location.hash = r.c;
+  window.scrollTo(0, 0);
+}
+
+/* ================= 1. HARİTA ================= */
+const METRICS = [
+  { key: 'npc', grp: 'Turizm', label: 'Turizm yoğunluğu (kişi başı geceleme)', short: 'Turizm yoğunluğu', unit: 'gece/kişi', lu: 'Geceleme / kişi', kind: 'ratio',
+    f: (s, y) => div(g(s, 'nt', y), g(s, 'pop', y)), sub: 'Yerleşik nüfus başına toplam turist geceleme sayısı',
+    desc: 'Konaklama gecesi ÷ 1 Ocak nüfusu. Bölgeye düşen turist gecesinin yerel nüfusa göre ağırlığını gösterir.' },
+  { key: 'nt', grp: 'Turizm', label: 'Konaklama gecesi (toplam)', short: 'Toplam geceleme', unit: 'gece', lu: 'gece', kind: 'count',
+    f: (s, y) => g(s, 'nt', y), sub: 'Turistik konaklama tesislerinde geçirilen toplam gece sayısı', desc: 'Oteller, tatil konaklamaları ve kamp alanlarında geçirilen toplam gece sayısı (yerli ve yabancı).' },
+  { key: 'fs', grp: 'Turizm', label: 'Yabancı misafir payı', short: 'Yabancı misafir payı', unit: '%', lu: '%', kind: 'pct',
+    f: (s, y) => { const r = div(g(s, 'nf', y), g(s, 'nt', y)); return r == null ? null : r * 100; }, sub: 'Toplam geceleme içinde yabancı ülkelerde yaşayanların payı', desc: 'Toplam geceleme içinde yabancı ülkelerde yaşayanların payı.' },
+  { key: 'npk', grp: 'Turizm', label: 'km² başına geceleme', short: 'km² başına geceleme', unit: 'gece/km²', lu: 'Geceleme / km²', kind: 'ratio',
+    f: (s, y) => div(g(s, 'nt', y), g(s, 'area', y)), sub: 'Kilometrekare başına toplam turist geceleme sayısı', desc: 'Konaklama gecesi ÷ bölgenin yüz ölçümü.' },
+  { key: 'npb', grp: 'Turizm', label: 'Yatak başına geceleme', short: 'Yatak başına geceleme', unit: 'gece/yatak', lu: 'Geceleme / yatak', kind: 'ratio',
+    f: (s, y) => div(g(s, 'nt', y), g(s, 'bed', y)), sub: 'Yatak başına toplam turist geceleme sayısı', desc: 'Konaklama gecesi ÷ yatak sayısı. Yatakların yıl boyunca ne kadar kullanıldığına yakın bir ölçü.' },
+  { key: 'bed', grp: 'Turizm', label: 'Yatak sayısı', short: 'Yatak sayısı', unit: 'yatak', lu: 'yatak', kind: 'count',
+    f: (s, y) => g(s, 'bed', y), sub: 'Turistik konaklama tesislerindeki yatak sayısı', desc: 'Turistik konaklama tesislerindeki toplam yatak sayısı.' },
+  { key: 'pop', grp: 'Nüfus', label: 'Nüfus', short: 'Nüfus', unit: 'kişi', lu: 'kişi', kind: 'count',
+    f: (s, y) => g(s, 'pop', y), sub: '1 Ocak itibarıyla nüfus', desc: '1 Ocak itibarıyla nüfus.' },
+  { key: 'den', grp: 'Nüfus', label: 'Nüfus yoğunluğu', short: 'Nüfus yoğunluğu', unit: 'kişi/km²', lu: 'kişi / km²', kind: 'ratio',
+    f: (s, y) => div(g(s, 'pop', y), g(s, 'area', y)), sub: 'Kilometrekare başına nüfus', desc: 'Nüfus ÷ bölgenin yüz ölçümü.' },
+  { key: 'age', grp: 'Nüfus', label: 'Ortanca yaş', short: 'Ortanca yaş', unit: 'yaş', lu: 'yaş', kind: 'age',
+    f: (s, y) => g(s, 'age', y), sub: 'Nüfusun ortanca yaşı', desc: 'Nüfusu yaşa göre sıraladığınızda ortadaki kişinin yaşı.' }
+];
+const MBY = {}; METRICS.forEach(m => { MBY[m.key] = m; });
+const EXTRA_ROWS = [{ label: 'Tesis sayısı', unit: 'tesis', f: (s, y) => g(s, 'est', y), kind: 'count' }];
+const CALLOUT = { MT: [-0.07, 0.06], CY: [0.02, 0.07], HR: [0.01, 0.1] };
+
+function fmt(m, v, full) {
+  if (v == null) return 'veri yok';
+  switch (m.kind) {
+    case 'count': return fmtCount(v, full);
+    case 'pct': return pct(v);
+    case 'age': return nf1.format(v);
+    default: return fmtRatio(v);
+  }
+}
+function fmtLegend(m, v) { return m.kind === 'count' ? fmtCount(v) : m.kind === 'pct' ? nf1.format(v) : v >= 100 ? nfInt.format(v) : nf2.format(v); }
+function fmtLabel(m, v) { return m.kind === 'count' ? fmtCount(v) : m.kind === 'pct' ? nfInt.format(v) : v >= 100 ? nfInt.format(v) : nf1.format(v); }
+function uOf(m) { return m.kind === 'pct' ? '' : ' ' + m.unit; }
+
+const S = { view: 'eu', level: 3, metric: 'npc', yi: 4, sel: null, hover: null };
+const svg = d3.select('#map'), gWorld = d3.select('#world'), gOut = d3.select('#gout'), gCtx = d3.select('#gctx'), gReg = d3.select('#greg'), gLab = d3.select('#glab'), gDeco = d3.select('#gdeco');
+let proj, pathGen, curT = { k: 1, x: 0, y: 0 };
+const dCache = new Map(), bCache = new Map(), cCache = new Map();
+const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const VIEW = {};
+let refreshYears;
+
+function buildMapControls() {
+  const sel = $('metric'); let grp = null, og;
+  METRICS.forEach(m => {
+    if (m.grp !== grp) { og = document.createElement('optgroup'); og.label = m.grp; sel.appendChild(og); grp = m.grp; }
+    const o = document.createElement('option'); o.value = m.key; o.textContent = m.label; og.appendChild(o);
+  });
+  sel.value = S.metric;
+  sel.addEventListener('change', () => { S.metric = sel.value; renderMap(false); });
+  refreshYears = makeSeg($('years'), YEARS.map((y, i) => ({ v: String(i), label: y })), v => +v === S.yi, v => { S.yi = +v; renderMap(false); });
+  $('levels').querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
+    S.level = +b.dataset.l; S.sel = S.view === 'eu' ? null : S.view; renderMap(false);
+  }));
+}
+function goCountry(c) {
+  if (!D.series[c]) return;
+  S.view = c; S.sel = c; S.hover = null; hideTip();
+  setHashQuiet(c); syncMapTab();
+  renderMap(true);
+}
+function goEurope() {
+  S.view = 'eu'; S.sel = null; S.hover = null; hideTip();
+  setHashQuiet(''); syncMapTab();
+  renderMap(true);
+}
+function setupProjection() {
+  const r = $('map').getBoundingClientRect();
+  const W = Math.max(300, r.width), H = Math.max(260, r.height);
+  svg.attr('viewBox', '0 0 ' + W + ' ' + H);
+  proj = d3.geoAzimuthalEqualArea().rotate([-10, -52]).precision(0.3);
+  proj.fitExtent([[10, 10], [W - 10, H - 10]], { type: 'MultiPoint', coordinates: EU_PTS });
+  pathGen = d3.geoPath(proj);
+  dCache.clear(); bCache.clear(); cCache.clear();
+  VIEW.W = W; VIEW.H = H;
+  gOut.selectAll('path').remove();
+}
+function dOf(id) { let d = dCache.get(id); if (d === undefined) { d = pathGen(FE[id]) || ''; dCache.set(id, d); } return d; }
+function bOf(id) {
+  let b = bCache.get(id); if (b) return b;
+  if (EXT[id]) {
+    const e = EXT[id], pts = [[e[0][0], e[0][1]], [e[1][0], e[1][1]], [e[0][0], e[1][1]], [e[1][0], e[0][1]]].map(c => proj(c));
+    const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]);
+    b = [[Math.min(...xs), Math.min(...ys)], [Math.max(...xs), Math.max(...ys)]];
+  } else b = pathGen.bounds(FE[id]);
+  bCache.set(id, b); return b;
+}
+/* en büyük poligonun ağırlık merkezi ve sınır kutusu (ekran, ölçeksiz) */
+function mainPoly(id) {
+  let c = cCache.get(id); if (c) return c;
+  const geo = FE[id].geometry; let poly = geo;
+  if (geo.type === 'MultiPolygon') {
+    let best = -1;
+    geo.coordinates.forEach(p => { const f = { type: 'Polygon', coordinates: p }, a = d3.geoArea(f); if (a > best) { best = a; poly = f; } });
+  }
+  c = { p: pathGen.centroid(poly), b: pathGen.bounds(poly) };
+  cCache.set(id, c); return c;
+}
+function targetT() {
+  if (S.view === 'eu') return { k: 1, x: 0, y: 0 };
+  const b = bOf(S.view), W = VIEW.W, H = VIEW.H;
+  const bw = Math.max(b[1][0] - b[0][0], 1), bh = Math.max(b[1][1] - b[0][1], 1);
+  const k = Math.min(0.9 * W / bw, 0.9 * H / bh, 14);
+  return { k, x: W / 2 - k * (b[0][0] + b[1][0]) / 2, y: H / 2 - k * (b[0][1] + b[1][1]) / 2 };
+}
+function applyT(t) {
+  curT = t;
+  gWorld.attr('transform', 'translate(' + t.x + ',' + t.y + ') scale(' + t.k + ')');
+  d3.select('#nodata-hatch').attr('patternTransform', 'scale(' + (1 / t.k) + ')');
+}
+
+function itemsForView() {
+  const reg = [], ctx = [], out = [];
+  if (S.view === 'eu') N0IDS.forEach(id => (D.series[id] ? reg : out).push(id));
+  else {
+    N0IDS.forEach(id => { if (id !== S.view) (D.series[id] ? ctx : out).push(id); });
+    (BYC[S.view] && BYC[S.view][S.level] || []).forEach(id => { if (FE[id]) reg.push(id); });
+  }
+  return { reg, ctx, out: OUTF.concat(out) };
+}
+function valueOf(id) { return MBY[S.metric].f(D.series[id], S.yi); }
+
+function computeView() {
+  const it = itemsForView(), m = MBY[S.metric];
+  const vals = {}, list = [];
+  it.reg.forEach(id => { const v = valueOf(id); vals[id] = v; if (v != null && isFinite(v)) list.push(v); });
+  list.sort((a, b) => a - b);
+  const uniq = list.filter((v, i) => i === 0 || v !== list[i - 1]);
+  let n = Math.min(7, uniq.length); const th = [];
+  for (let i = 1; i < n; i++) { const q = d3.quantileSorted(list, i / n); if (!th.length || q > th[th.length - 1]) th.push(q); }
+  n = uniq.length ? th.length + 1 : 0;
+  const ramp = [];
+  for (let j = 0; j < n; j++) ramp.push(n === 1 ? 4 : Math.round(j * 6 / (n - 1)) + 1);
+  const ci = v => { let c = 0; while (c < th.length && v >= th[c]) c++; return ramp[c]; };
+  const cls = v => (v == null || !isFinite(v)) ? 'nd' : 'c' + ci(v);
+  const order = it.reg.slice().sort((a, b) => {
+    const va = vals[a], vb = vals[b];
+    if (va == null && vb == null) return D.regions[a].n < D.regions[b].n ? -1 : 1;
+    if (va == null) return 1; if (vb == null) return -1; return vb - va;
+  });
+  const rank = {}; let r = 0; order.forEach(id => { if (vals[id] != null) rank[id] = ++r; });
+  Object.assign(VIEW, { items: it, vals, th, n, ramp, ci, cls, order, rank, have: list.length, min: list[0], max: list[list.length - 1], m });
+}
+
+function renderMap(animate) {
+  computeView();
+  const m = VIEW.m, yr = YEARS[S.yi];
+  refreshYears();
+  document.querySelectorAll('#levels button').forEach(b => {
+    b.setAttribute('aria-pressed', +b.dataset.l === S.level ? 'true' : 'false');
+    b.disabled = S.view === 'eu';
+  });
+  $('metric').value = S.metric;
+  $('mdesc').textContent = m.desc;
+  const lvl = S.view === 'eu' ? 'NUTS 0 ülke düzeyi' : LEVEL_NAME[S.level].replace('NUTS', 'NUTS ') + ' bölge düzeyi';
+  $('map-title').textContent = m.key === 'npc' ? "Avrupa ve Türkiye'de Turizm Yoğunluğu Haritası (" + yr + ')' : 'Avrupa ve Türkiye: ' + m.short + ' (' + yr + ')';
+  $('map-sub').textContent = m.sub + ' (' + lvl + (VIEW.n ? ', ' + VIEW.n + "'li yüzdelik dilim / quantile sınıflama)" : '; bu düzeyde veri yayımlanmıyor)');
+  const srcT = { npc: 'tour_occ_nin2, demo_r_pjangrp3', nt: 'tour_occ_nin2', fs: 'tour_occ_nin2', npk: 'tour_occ_nin2, reg_area3', npb: 'tour_occ_nin2, tour_cap_nuts2', bed: 'tour_cap_nuts2', pop: 'demo_r_pjangrp3', den: 'demo_r_pjangrp3, reg_area3', age: 'demo_r_pjanind3' }[m.key];
+  $('map-src').textContent = 'Kaynak: Eurostat (' + srcT + ', ' + yr + ') | Projeksiyon: EPSG:3035 (LAEA) | ' + (S.view === 'eu' ? 'Ülke düzeyi harita (NUTS 0; n=' + VIEW.have + ' ülke). Bir ülkeye tıklayınca bölgelerine inilir.' : D.regions[S.view].n + ', ' + LEVEL_NAME[S.level] + ' (n=' + VIEW.have + ' bölge).');
+  drawCrumbs(); drawLegend(); drawMap(animate); drawNotice(); drawList(); drawCard();
+}
+
+function drawCrumbs() {
+  const c = $('crumbs');
+  if (S.view === 'eu') { c.innerHTML = '<span>Bir ülkeye tıklayarak NUTS3 bölgelerine inin</span>'; return; }
+  c.innerHTML = '<button type="button" id="back">← Avrupa</button><span>›</span><strong>' + esc(D.regions[S.view].n) + '</strong><span>· ' + LEVEL_NAME[S.level] + ' bölgeleri</span>';
+  $('back').addEventListener('click', goEurope);
+}
+
+function drawMap(animate) {
+  const it = VIEW.items, vals = VIEW.vals, eu = S.view === 'eu';
+  const out = gOut.selectAll('path').data(it.out, d => d);
+  out.exit().remove();
+  out.enter().append('path').merge(out)
+    .attr('d', dOf)
+    .attr('class', id => 'out' + (eu && id === 'X-UK' ? ' nd' : ''))
+    .on('pointermove', (e, id) => {
+      const nm = id.startsWith('X-') ? FE[id].properties.na : D.regions[id].n;
+      showTipAt(e.clientX, e.clientY, '<b>' + esc(nm) + '</b><div class="t2">' + (id === 'X-UK' ? 'Veri yok: NUTS 2024 ve Eurostat 2021 sonrası turizm verisinin kapsamı dışında' : 'Kapsam dışı komşu') + '</div>');
+    })
+    .on('pointerleave', hideTip);
+  const ctx = gCtx.selectAll('path').data(it.ctx, d => d);
+  ctx.exit().remove();
+  ctx.enter().append('path').merge(ctx)
+    .attr('d', dOf)
+    .attr('class', 'ctx link')
+    .on('click', (e, id) => goCountry(id))
+    .on('pointermove', (e, id) => showTipAt(e.clientX, e.clientY, '<b>' + esc(D.regions[id].n) + '</b><div class="t2">Ülke · tıklayıp bölgelerine inin</div>'))
+    .on('pointerleave', hideTip);
+  const reg = gReg.selectAll('path').data(it.reg, d => d);
+  reg.exit().remove();
+  reg.enter().append('path').merge(reg)
+    .attr('d', dOf)
+    .attr('class', id => 'reg ' + VIEW.cls(vals[id]) + (id === S.sel && !eu && id !== S.view ? ' sel' : ''))
+    .on('click', (e, id) => onRegionClick(id))
+    .on('pointermove', (e, id) => { setHover(id); mapTip(e, id); })
+    .on('pointerleave', () => { setHover(null); hideTip(); });
+  gReg.selectAll('path.sel').raise();
+  const t = targetT();
+  gLab.selectAll('*').remove();
+  if (!animate || reduce) { applyT(t); drawLabels(); return; }
+  const ip = d3.interpolateObject(curT, t);
+  gWorld.interrupt().transition().duration(650).ease(d3.easeCubicInOut)
+    .tween('z', () => u => applyT(ip(u)))
+    .on('end', () => { applyT(t); drawLabels(); });
+}
+
+function boxHit(b, list) { return list.some(q => b[0] < q[2] && b[2] > q[0] && b[1] < q[3] && b[3] > q[1]); }
+function drawLabels() {
+  gLab.selectAll('*').remove();
+  const t = curT, placed = [], W = VIEW.W, H = VIEW.H;
+  const lg = $('legend-ov');
+  if (!lg.hidden) { const r = lg.getBoundingClientRect(), mr = $('map').getBoundingClientRect(); placed.push([r.left - mr.left - 4, r.top - mr.top - 4, r.right - mr.left + 4, r.bottom - mr.top + 4]); }
+  if (S.view === 'eu') {
+    const m = VIEW.m, miss = [];
+    const ids = VIEW.items.reg.filter(id => VIEW.vals[id] != null).sort((a, b) => VIEW.vals[b] - VIEW.vals[a]);
+    ids.forEach(id => {
+      const v = VIEW.vals[id], txt = fmtLabel(m, v), mp = mainPoly(id);
+      const bw = (mp.b[1][0] - mp.b[0][0]) * t.k, bh = (mp.b[1][1] - mp.b[0][1]) * t.k, tw = txt.length * 7.4 + 4;
+      const x = mp.p[0] * t.k + t.x, y = mp.p[1] * t.k + t.y;
+      if (CALLOUT[id] || bw < tw * 1.6 || bh < 22) { miss.push(id); return; }
+      const box = [x - tw / 2, y - 9, x + tw / 2, y + 5];
+      if (boxHit(box, placed)) { miss.push(id); return; }
+      placed.push(box);
+      gLab.append('text').attr('class', 'vlab v' + VIEW.ci(v)).attr('x', x).attr('y', y + 4).text(txt);
+    });
+    // küçük ülkeler: ilk 7 değerdeki ya da listedeki ülkeler için çerçeveli etiket
+    const top7 = ids.slice(0, 7);
+    miss.filter(id => CALLOUT[id] || top7.indexOf(id) >= 0).forEach(id => {
+      if (!CALLOUT[id] && W < 520) return;
+      const v = VIEW.vals[id], mp = mainPoly(id), off = CALLOUT[id] || [0, 0.07];
+      const ax = mp.p[0] * t.k + t.x, ay = mp.p[1] * t.k + t.y;
+      const txt = D.regions[id].n + ': ' + fmtLabel(m, v), tw = txt.length * 7 + 14, th = 22;
+      let lx = ax + off[0] * H, ly = ay + off[1] * H;
+      lx = Math.max(tw / 2 + 6, Math.min(W - tw / 2 - 6, lx)); ly = Math.max(th + 4, Math.min(H - 8, ly));
+      let box = [lx - tw / 2, ly - th + 4, lx + tw / 2, ly + 4];
+      if (boxHit(box, placed)) { ly += th + 4; box = [lx - tw / 2, ly - th + 4, lx + tw / 2, ly + 4]; }
+      placed.push(box);
+      const ex = Math.max(box[0], Math.min(ax, box[2])), ey = ay < box[1] ? box[1] : box[3];
+      gLab.append('line').attr('class', 'co-line').attr('x1', ax).attr('y1', ay).attr('x2', ex).attr('y2', ey);
+      gLab.append('circle').attr('cx', ax).attr('cy', ay).attr('r', 2.2).attr('fill', 'var(--ink)');
+      gLab.append('rect').attr('class', 'co-box').attr('x', box[0]).attr('y', box[1]).attr('width', tw).attr('height', th).attr('rx', 4);
+      gLab.append('text').attr('class', 'co-txt').attr('x', lx).attr('y', box[1] + 15).attr('text-anchor', 'middle').text(txt);
+    });
+  } else {
+    const cand = VIEW.items.reg.map(id => { const b = bOf(id), w = (b[1][0] - b[0][0]) * t.k, h = (b[1][1] - b[0][1]) * t.k; return { id, w, h, area: w * h }; }).sort((a, b) => b.area - a.area);
+    cand.forEach(c => {
+      const name = shortName(c.id);
+      if (c.w < 56 || c.h < 14 || name.length * 5.6 + 8 > c.w) return;
+      const p = pathGen.centroid(FE[c.id]); if (!isFinite(p[0])) return;
+      const x = p[0] * t.k + t.x, y = p[1] * t.k + t.y, tw = name.length * 5.6 + 6;
+      if (x < 0 || y < 0 || x > W || y > H) return;
+      const box = [x - tw / 2, y - 14, x + tw / 2, y + 3];
+      if (boxHit(box, placed)) return;
+      placed.push(box);
+      gLab.append('text').attr('class', 'lab').attr('x', x).attr('y', y).text(name);
+    });
+  }
+  drawDeco();
+}
+/* ölçek çubuğu ve kuzey oku */
+function drawDeco() {
+  gDeco.selectAll('*').remove();
+  const t = curT, W = VIEW.W, H = VIEW.H;
+  const c = proj.invert([(W / 2 - t.x) / t.k, (H / 2 - t.y) / t.k]); if (!c) return;
+  const pxPerKm = km => { const lat = c[1] * Math.PI / 180, dLon = (km / 6371) / Math.cos(lat) * 180 / Math.PI; const a = proj(c), b = proj([c[0] + dLon, c[1]]); return Math.hypot(b[0] - a[0], b[1] - a[1]) * t.k; };
+  const unit = pxPerKm(100) / 100;
+  const want = W < 520 ? 80 : 130;
+  const km = [10, 20, 25, 50, 100, 200, 250, 500, 1000].reduce((best, k) => Math.abs(k * unit - want) < Math.abs(best * unit - want) ? k : best, 500);
+  const len = km * unit, x0 = 18, y0 = H - 22;
+  gDeco.append('path').attr('class', 'sb').attr('d', 'M' + x0 + ',' + (y0 - 8) + 'V' + y0 + 'H' + (x0 + len) + 'V' + (y0 - 8));
+  gDeco.append('text').attr('x', x0).attr('y', y0 - 13).attr('text-anchor', 'middle').text('0');
+  gDeco.append('text').attr('x', x0 + len).attr('y', y0 - 13).attr('text-anchor', 'middle').text(km + ' km');
+  const nx = x0 + len + 40, ny = y0;
+  gDeco.append('line').attr('x1', nx).attr('x2', nx).attr('y1', ny - 10).attr('y2', ny - 38);
+  gDeco.append('path').attr('d', 'M' + (nx - 6) + ',' + (ny - 32) + 'L' + nx + ',' + (ny - 44) + 'L' + (nx + 6) + ',' + (ny - 32) + 'Z').attr('fill', 'var(--ink)');
+  gDeco.append('text').attr('x', nx).attr('y', ny + 6).attr('text-anchor', 'middle').text('K');
+}
+
+function setHover(id) {
+  if (S.hover === id) return;
+  S.hover = id;
+  gReg.selectAll('path').classed('hl', d => d === id).filter(d => d === id).raise();
+  document.querySelectorAll('.row').forEach(r => r.classList.toggle('hl', r.dataset.id === id));
+}
+function onRegionClick(id) {
+  if (S.view === 'eu') { goCountry(id); return; }
+  S.sel = S.sel === id ? S.view : id;
+  renderMap(false);
+}
+function mapTip(e, id) {
+  const r = D.regions[id], m = VIEW.m, v = VIEW.vals[id];
+  const html = '<b>' + esc(r.l ? shortName(id) : r.n) + '</b><div class="t2">' + LEVEL_NAME[r.l] + ' · ' + id + (r.l ? ' · ' + esc(countryName(id)) : '') + '</div>' +
+    '<div class="t3">' + esc(m.label) + ' ' + YEARS[S.yi] + ': <b style="display:inline">' + (v == null ? 'veri yok' : fmt(m, v, true) + uOf(m)) + '</b></div>' +
+    (S.view === 'eu' ? '<div class="t2" style="margin-top:3px">Tıklayın: bölgelere inin</div>' : '');
+  showTipAt(e.clientX, e.clientY, html);
+}
+
+function drawLegend() {
+  const m = VIEW.m, n = VIEW.n, eu = S.view === 'eu';
+  let h = '<div class="lt">' + esc(m.short) + (m.kind === 'pct' ? ' (%)' : '<br>(' + esc(m.lu) + ')') + '</div>';
+  for (let i = n - 1; i >= 0; i--) {
+    const lo = i === 0 ? VIEW.min : VIEW.th[i - 1], hi = i === n - 1 ? VIEW.max : VIEW.th[i];
+    h += '<div class="lrow"><span class="lsw" style="background:var(--r' + VIEW.ramp[i] + ')"></span>' + fmtLegend(m, lo) + ' – ' + fmtLegend(m, hi) + '</div>';
+  }
+  if (!n) h += '<div class="lrow">Bu görünümde gösterilecek değer yok.</div>';
+  const nd = VIEW.items.reg.filter(id => VIEW.vals[id] == null);
+  if (eu) {
+    const names = ['BK'].concat(nd.map(id => ({ MK: 'K. Makedonya', XK: 'Kosova' }[id] || D.regions[id].n)));
+    h += '<div class="lrow"><span class="lsw hatch"></span>Veri yok (' + esc(names.join(', ')) + ')</div>';
+    h += '<div class="lrow"><span class="lsw" style="background:var(--out)"></span>Kapsam dışı komşular</div>';
+  } else {
+    if (nd.length) h += '<div class="lrow"><span class="lsw hatch"></span>Veri yok (' + nd.length + ' bölge)</div>';
+    h += '<div class="lrow"><span class="lsw" style="background:var(--context)"></span>Diğer ülkeler (tıklayınca geçilir)</div>';
+  }
+  const wide = VIEW.W >= 760;
+  $('legend-ov').hidden = !wide; $('legend-strip').hidden = wide;
+  if (wide) $('legend-ov').innerHTML = h; else $('legend-strip').innerHTML = '<div class="map-legend">' + h + '</div>';
+}
+
+function drawNotice() {
+  const el = $('notice'); let msg = '', btn = '';
+  if (VIEW.items.reg.length && VIEW.have === 0) {
+    const cn = S.view === 'eu' ? 'Avrupa' : D.regions[S.view].n;
+    msg = '<span><b>' + esc(cn) + '</b> için bu gösterge ' + YEARS[S.yi] + ' yılında ' + (S.view === 'eu' ? '' : LEVEL_NAME[S.level] + ' düzeyinde ') + 'yayımlanmıyor.</span>';
+    if (S.view !== 'eu') {
+      const other = S.level === 3 ? 2 : 3, ids = BYC[S.view] && BYC[S.view][other] || [];
+      if (ids.some(id => FE[id] && valueOf(id) != null)) btn = '<button type="button" id="switchlvl">' + LEVEL_NAME[other] + ' düzeyine geç</button>';
+    }
+  } else if (S.view !== 'eu' && S.level === 3 && S.yi < 3) {
+    msg = '<span>NUTS sınıflaması 2024\'te değişti. ' + YEARS[S.yi] + ' için bazı bölgeler haritada veri yok görünebilir.</span>';
+  }
+  el.hidden = !msg; el.innerHTML = msg + btn;
+  const b = $('switchlvl'); if (b) b.addEventListener('click', () => { S.level = S.level === 3 ? 2 : 3; S.sel = S.view; renderMap(false); });
+}
+
+function drawList() {
+  const m = VIEW.m, ord = VIEW.order, max = VIEW.max || 1;
+  $('rank-title').textContent = S.view === 'eu' ? 'Ülkeler' : D.regions[S.view].n + ' · ' + LEVEL_NAME[S.level];
+  $('rank-cnt').textContent = VIEW.have + ' / ' + ord.length + ' değer var';
+  const h = ord.map(id => {
+    const v = VIEW.vals[id], r = D.regions[id], na = v == null;
+    const w = na ? 0 : Math.max(1, Math.round(100 * v / max));
+    return '<button type="button" class="row' + (na ? ' na' : '') + (id === S.sel && id !== S.view ? ' sel' : '') + '" data-id="' + id + '"><span class="rk">' + (na ? '–' : VIEW.rank[id]) + '</span>' +
+      '<span class="nm"><b>' + esc(r.l ? shortName(id) : r.n) + '</b>' + (na ? '' : '<span class="bar" style="width:' + w + '%"></span>') + '</span>' +
+      '<span class="vv">' + (na ? 'veri yok' : fmt(m, v)) + '</span></button>';
+  }).join('');
+  const box = $('ranklist'); box.innerHTML = h || '<div class="empty">Bu görünümde bölge yok.</div>';
+  box.querySelectorAll('.row').forEach(b => {
+    b.addEventListener('click', () => onRegionClick(b.dataset.id));
+    b.addEventListener('mouseenter', () => setHover(b.dataset.id));
+    b.addEventListener('mouseleave', () => setHover(null));
+  });
+}
+
+function barChart(vals, labels, sel, m) {
+  const W = 340, H = 92, top = 16, bot = 16, pw = W / vals.length, bw = Math.min(34, pw * 0.62);
+  const nums = vals.filter(v => v != null), max = nums.length ? Math.max(...nums) : 1;
+  let s = '<svg class="chart" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Yıllara göre ' + esc(m.label) + '">';
+  s += '<line x1="0" x2="' + W + '" y1="' + (H - bot) + '" y2="' + (H - bot) + '" stroke="var(--line)"/>';
+  vals.forEach((v, i) => {
+    const cx = pw * i + pw / 2;
+    if (v == null) s += '<text x="' + cx + '" y="' + (H - bot - 5) + '" text-anchor="middle" style="font-style:italic">yok</text>';
+    else {
+      const hh = max > 0 ? Math.max(2, (H - top - bot) * v / max) : 2, y = H - bot - hh;
+      s += '<rect x="' + (cx - bw / 2) + '" y="' + y + '" width="' + bw + '" height="' + hh + '" rx="3" fill="' + (i === sel ? 'var(--bar-hi)' : 'var(--bar-mute)') + '"/>';
+      if (i === sel) s += '<text class="val" x="' + cx + '" y="' + (y - 4) + '" text-anchor="middle">' + esc(fmt(m, v)) + '</text>';
+    }
+    s += '<text x="' + cx + '" y="' + (H - 3) + '" text-anchor="middle"' + (i === sel ? ' class="val"' : '') + '>' + labels[i] + '</text>';
+  });
+  return s + '</svg>';
+}
+function monthChart(arr) {
+  const W = 340, H = 100, top = 6, bot = 16, pw = W / 12, bw = pw * 0.66;
+  const nums = arr.filter(v => v != null), max = Math.max(...nums, 1), pk = arr.indexOf(Math.max(...nums));
+  let s = '<svg class="chart" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Aylara göre konaklama gecesi">';
+  s += '<line x1="0" x2="' + W + '" y1="' + (H - bot) + '" y2="' + (H - bot) + '" stroke="var(--line)"/>';
+  arr.forEach((v, i) => {
+    const cx = pw * i + pw / 2;
+    if (v != null) {
+      const hh = Math.max(1.5, (H - top - bot) * v / max);
+      s += '<rect x="' + (cx - bw / 2) + '" y="' + (H - bot - hh) + '" width="' + bw + '" height="' + hh + '" rx="2" fill="' + (i === pk ? 'var(--bar-hi)' : 'var(--bar-mute)') + '"><title>' + MONTHS[i] + ': ' + nfInt.format(v) + ' gece</title></rect>';
+    }
+    s += '<text x="' + cx + '" y="' + (H - 3) + '" text-anchor="middle"' + (i === pk ? ' class="val"' : '') + ' style="font-size:9.5px">' + MONTHS[i] + '</text>';
+  });
+  return s + '</svg>';
+}
+function drawCard() {
+  const id = S.sel || (S.view !== 'eu' ? S.view : null), el = $('card'), m = VIEW.m;
+  if (!id) {
+    el.innerHTML = '<h2>Avrupa ve Türkiye</h2><div class="meta">Ülke düzeyi · ' + VIEW.have + ' ülkede ' + esc(m.label.toLowerCase()) + ' verisi var</div>' +
+      '<div class="sec" style="border-top:0;margin-top:10px;padding-top:0"><div class="empty">Haritada bir ülkeye tıklayın veya aşağıdaki sıralamadan seçin. Ülkenin NUTS3 bölgeleri ve ayrıntıları burada görünür.</div></div>';
+    return;
+  }
+  const r = D.regions[id], s = D.series[id], v = m.f(s, S.yi), inView = VIEW.rank[id];
+  let h = '<h2>' + esc(r.l ? shortName(id) : r.n) + '</h2><div class="meta">' + LEVEL_NAME[r.l] + ' · ' + id + (r.l ? ' · ' + esc(countryName(id)) : '') + '</div>';
+  h += '<div class="big">' + (v == null ? '<span class="none">veri yok</span>' : '<span class="num">' + fmt(m, v, true) + '</span><span class="unit">' + (m.kind === 'pct' ? 'toplam gecenin payı' : m.unit) + '</span>') +
+    (inView && S.view !== 'eu' && r.l ? '<span class="rank">sıra ' + inView + ' / ' + VIEW.have + '</span>' : '') + '</div>';
+  h += '<div class="meta" style="margin-top:4px">' + esc(m.label) + ' · ' + YEARS[S.yi] + '</div>';
+  h += '<div class="sec"><h3>Yıllara göre <span>' + esc(m.label) + '</span></h3>' + barChart(YEARS.map((y, i) => m.f(s, i)), YEARS, S.yi, m) + '</div>';
+  const mo = D.monthly[id] && D.monthly[id][String(YEARS[S.yi])];
+  h += '<div class="sec"><h3>Aylara göre konaklama gecesi <span>' + YEARS[S.yi] + '</span></h3>' +
+    (mo ? monthChart(mo) : '<div class="empty">Bu bölge için ' + YEARS[S.yi] + ' aylık veri yok.</div>') + '</div>';
+  h += '<div class="sec"><h3>Tüm göstergeler <span>' + YEARS[S.yi] + '</span></h3><table class="ind">';
+  METRICS.concat(EXTRA_ROWS).forEach(mm => {
+    const x = mm.f(s, S.yi), cur = mm.key === m.key;
+    h += '<tr' + (cur ? ' class="cur"' : '') + '><td>' + mm.label + '</td><td>' + (x == null ? '<span class="na">veri yok</span>' : fmt(mm, x, true) + (mm.kind === 'pct' ? '' : ' <span style="color:var(--ink-3)">' + mm.unit + '</span>')) + '</td></tr>';
+  });
+  el.innerHTML = h + '</table></div>';
+}
+
+/* ================= ortak hesaplar ================= */
+function seasonOf(id, yi) {
+  const mo = D.monthly[id] && D.monthly[id][String(YEARS[yi])];
+  if (!mo || mo.some(v => v == null)) return null;
+  const tot = mo.reduce((a, b) => a + b, 0); if (!(tot > 0)) return null;
+  return { mo, tot, sh: mo.map(v => v / tot * 100) };
+}
+function gini(arr) {
+  const n = arr.length, mean = d3.mean(arr); let s = 0;
+  for (const a of arr) for (const b of arr) s += Math.abs(a - b);
+  return s / (2 * n * n * mean);
+}
+function decadeTicks(lo, hi) { const out = []; for (let e = Math.floor(Math.log10(lo)); e <= Math.ceil(Math.log10(hi)); e++) { const t = Math.pow(10, e); if (t >= lo && t <= hi) out.push(t); } return out; }
+function minorTicks(lo, hi) { const out = []; for (let e = Math.floor(Math.log10(lo)); e <= Math.ceil(Math.log10(hi)); e++) for (let k = 2; k <= 9; k++) { const t = k * Math.pow(10, e); if (t >= lo && t <= hi) out.push(t); } return out; }
+function logFmt(t) { return t < 1 ? nfT.format(t) : nfInt.format(t); }
+
+/* ================= 2. TURİZM BASKISI ================= */
+const PS = { yi: 4 };
+const PLAB = [
+  ['TR61', 'Antalya, Isparta, Burdur (TR61)', 'tr'], ['TR10', 'İstanbul (TR10)', 'tr'], ['TR32', 'Aydın, Denizli, Muğla (TR32)', 'tr'],
+  ['MT00', 'Malta', 'box'], ['ES53', 'Illes Balears', 'b'], ['FR10', 'Ile de France', 'b'], ['ES70', 'Canarias', 'b'],
+  ['EL42', 'Notio Aigaio', ''], ['HR03', 'Jadranska Hrvatska', ''], ['EL43', 'Kriti', ''], ['AT33', 'Tirol', ''], ['PT15', 'Algarve', ''],
+  ['AT13', 'Wien', ''], ['CZ01', 'Praha', ''], ['DE30', 'Berlin', ''], ['ITI4', 'Lazio', ''], ['ITH3', 'Veneto', ''], ['ES51', 'Cataluña', '']
+];
+let refreshPYears;
+function buildPressureControls() {
+  refreshPYears = makeSeg($('p-years'), YEARS.map((y, i) => ({ v: String(i), label: y })), v => +v === PS.yi, v => { PS.yi = +v; renderPressure(); });
+}
+function pressureRows(yi) {
+  const rows = [];
+  N2IDS.forEach(id => {
+    const s = D.series[id], nt = g(s, 'nt', yi), pop = g(s, 'pop', yi), ar = g(s, 'area', yi);
+    if (!(nt > 0 && pop > 0 && ar > 0)) return;
+    const fr = div(g(s, 'nf', yi), nt);
+    rows.push({ id, c: D.regions[id].c, nt, int: nt / pop, den: nt / ar, fs: fr == null ? null : fr * 100 });
+  });
+  return rows;
+}
+function renderPressure() {
+  refreshPYears();
+  const yr = YEARS[PS.yi], rows = pressureRows(PS.yi);
+  const mx = d3.median(rows, r => r.int), my = d3.median(rows, r => r.den);
+  $('p-title').textContent = 'Çok Boyutlu Turizm Baskısı Analizi: NUTS 2 Bölgeleri (' + yr + ')';
+  $('p-sub').textContent = 'n = ' + rows.length + ' eşleşen Avrupa ve Türkiye NUTS 2 bölgesi | Boyut: toplam geceleme | Renk: yabancı ziyaretçi payı (%)';
+  $('p-src').textContent = 'Kaynak: Eurostat (tour_occ_nin2, demo_r_d2jan, reg_area3, ' + yr + '). Yeşil çerçeveli noktalar Türkiye NUTS 2 bölgeleridir. Kesikli çizgiler tüm bölgelerin ortancasıdır.';
+  drawBubble(rows, mx, my);
+  drawPTable(rows, mx, my);
+}
+function labelLines(t) {
+  if (t.length <= 20) return [t];
+  const mid = t.length / 2; let best = -1;
+  for (let i = 0; i < t.length; i++) if (t[i] === ' ' && (best < 0 || Math.abs(i - mid) < Math.abs(best - mid))) best = i;
+  return best < 0 ? [t] : [t.slice(0, best), t.slice(best + 1)];
+}
+function rectCircle(b, c) { const nx = Math.max(b[0], Math.min(c.x, b[2])), ny = Math.max(b[1], Math.min(c.y, b[3])); return Math.hypot(nx - c.x, ny - c.y) < c.r + 1.5; }
+
+function drawBubble(rows, mx, my) {
+  const box = $('bubble'), W = Math.max(320, box.clientWidth || 900), narrow = W < 720;
+  const H = narrow ? Math.round(Math.max(400, W * 1.0)) : Math.round(Math.min(860, Math.max(540, W * 0.62)));
+  const m = { l: narrow ? 52 : 78, r: narrow ? 14 : 112, t: 14, b: narrow ? 46 : 60 };
+  const X0 = m.l, X1 = W - m.r, Y0 = m.t, Y1 = H - m.b;
+  const xs = rows.map(r => r.int), ys = rows.map(r => r.den);
+  const x = d3.scaleLog().domain([d3.min(xs) / 1.5, d3.max(xs) * 1.6]).range([X0, X1]);
+  const y = d3.scaleLog().domain([d3.min(ys) / 2, d3.max(ys) * 2]).range([Y1, Y0]);
+  const rMax = Math.max(12, Math.min(34, W * 0.022));
+  const rS = d3.scaleSqrt().domain([0, 100e6]).range([0, rMax]);
+  const col = contScale(0, 100);
+  const [xl, xh] = x.domain(), [yl, yh] = y.domain();
+  let s = '<svg class="viz" width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="NUTS2 bölgeleri balon grafiği: yatay eksen nüfus başına geceleme, dikey eksen km² başına geceleme, balon boyutu toplam geceleme, renk yabancı ziyaretçi payı. Aynı veri aşağıdaki tabloda.">';
+  s += '<defs>' + gradDef('p-grad', true) + '<clipPath id="p-clip"><rect x="' + X0 + '" y="' + Y0 + '" width="' + (X1 - X0) + '" height="' + (Y1 - Y0) + '"/></clipPath></defs>';
+  s += '<g class="grid">';
+  decadeTicks(xl, xh).forEach(t => { s += '<line x1="' + x(t) + '" x2="' + x(t) + '" y1="' + Y0 + '" y2="' + Y1 + '"/>'; });
+  decadeTicks(yl, yh).forEach(t => { s += '<line x1="' + X0 + '" x2="' + X1 + '" y1="' + y(t) + '" y2="' + y(t) + '"/>'; });
+  s += '</g>';
+  s += '<line class="axis" x1="' + X0 + '" x2="' + X1 + '" y1="' + Y1 + '" y2="' + Y1 + '"/><line class="axis" x1="' + X0 + '" x2="' + X0 + '" y1="' + Y0 + '" y2="' + Y1 + '"/>';
+  decadeTicks(xl, xh).forEach(t => { s += '<line class="axis" x1="' + x(t) + '" x2="' + x(t) + '" y1="' + Y1 + '" y2="' + (Y1 + 7) + '"/><text class="tick" x="' + x(t) + '" y="' + (Y1 + 22) + '" text-anchor="middle" style="font-size:' + (narrow ? 12 : 15) + 'px;fill:var(--ink)">' + logFmt(t) + '</text>'; });
+  decadeTicks(yl, yh).forEach(t => { s += '<line class="axis" x1="' + (X0 - 7) + '" x2="' + X0 + '" y1="' + y(t) + '" y2="' + y(t) + '"/><text class="tick" x="' + (X0 - 10) + '" y="' + (y(t) + 5) + '" text-anchor="end" style="font-size:' + (narrow ? 12 : 15) + 'px;fill:var(--ink)">' + logFmt(t) + '</text>'; });
+  minorTicks(xl, xh).forEach(t => { s += '<line class="axis" x1="' + x(t) + '" x2="' + x(t) + '" y1="' + Y1 + '" y2="' + (Y1 + 4) + '"/>'; });
+  minorTicks(yl, yh).forEach(t => { s += '<line class="axis" x1="' + (X0 - 4) + '" x2="' + X0 + '" y1="' + y(t) + '" y2="' + y(t) + '"/>'; });
+  s += '<text class="ttl" x="' + ((X0 + X1) / 2) + '" y="' + (H - 8) + '" text-anchor="middle" style="font-size:' + (narrow ? 12 : 15) + 'px">Yerleşik nüfus başına geceleme sayısı (log ölçek)</text>';
+  s += '<text class="ttl" transform="translate(' + (narrow ? 13 : 20) + ',' + ((Y0 + Y1) / 2) + ') rotate(-90)" text-anchor="middle" style="font-size:' + (narrow ? 12 : 15) + 'px">Kilometrekare başına geceleme sayısı (log ölçek)</text>';
+  s += '<line class="med" x1="' + x(mx) + '" x2="' + x(mx) + '" y1="' + Y0 + '" y2="' + Y1 + '"/><line class="med" x1="' + X0 + '" x2="' + X1 + '" y1="' + y(my) + '" y2="' + y(my) + '"/>';
+  const P = rows.map(r => ({ r, x: x(r.int), y: y(r.den), rad: Math.max(2.6, rS(r.nt)) }));
+  const order = P.slice().sort((a, b) => ((a.r.c === 'TR') - (b.r.c === 'TR')) || (b.rad - a.rad));
+  s += '<g clip-path="url(#p-clip)">';
+  order.forEach(p => {
+    const tr = p.r.c === 'TR', fill = p.r.fs == null ? 'var(--nodata)' : col(p.r.fs);
+    s += '<circle cx="' + p.x.toFixed(1) + '" cy="' + p.y.toFixed(1) + '" r="' + p.rad.toFixed(1) + '" fill="' + fill + '" fill-opacity=".9" stroke="' + (tr ? 'var(--g1)' : 'var(--bub-edge)') + '" stroke-width="' + (tr ? 3 : 0.7) + '"/>';
+  });
+  s += '</g>';
+  // engel kutuları: açıklama ve gösterge
+  const placed = [];
+  const annoW = narrow ? 0 : 360, annoH = 40;
+  if (!narrow) {
+    const ax1 = X1 - 10, ax0 = ax1 - annoW, ay0 = Y0 + 10;
+    placed.push([ax0, ay0, ax1, ay0 + annoH]);
+    s += '<rect x="' + ax0 + '" y="' + ay0 + '" width="' + annoW + '" height="' + annoH + '" rx="5" fill="var(--anno-bg)" stroke="var(--anno-line)"/>';
+    s += '<text x="' + (ax1 - 10) + '" y="' + (ay0 + 17) + '" text-anchor="end" style="font:700 13px var(--font-body);fill:var(--anno-ink)">Çift Yüksek Baskı Bölgesi</text>';
+    s += '<text x="' + (ax1 - 10) + '" y="' + (ay0 + 33) + '" text-anchor="end" style="font:700 12.5px var(--font-body);fill:var(--anno-ink)">(Medyan üstü: &gt;' + nf1.format(mx) + ' gece/kişi &amp; &gt;' + nfInt.format(my) + ' gece/km²)</text>';
+    // balon boyutu ve grup göstergesi
+    const sizes = [10e6, 50e6, 100e6], rr = sizes.map(v => rS(v));
+    const lw = 250, rowsH = rr.map(r => Math.max(2 * r, 18) + 10), lh = 36 + d3.sum(rowsH) + 32;
+    const lx0 = X1 - lw - 10, ly0 = Y1 - lh - 10;
+    placed.push([lx0, ly0, lx0 + lw, ly0 + lh]);
+    s += '<rect x="' + lx0 + '" y="' + ly0 + '" width="' + lw + '" height="' + lh + '" rx="6" fill="var(--surface)" stroke="var(--line)"/>';
+    s += '<text x="' + (lx0 + lw / 2) + '" y="' + (ly0 + 24) + '" text-anchor="middle" class="ttl" style="font-size:13.5px">Balon Boyutu &amp; Grup</text>';
+    let cy = ly0 + 36;
+    sizes.forEach((v, i) => {
+      const h = rowsH[i], ccx = lx0 + 30 + rMax / 2, ccy = cy + h / 2;
+      s += '<circle cx="' + ccx + '" cy="' + ccy + '" r="' + rr[i] + '" fill="var(--context)" fill-opacity=".6" stroke="var(--ink-2)"/>';
+      s += '<text x="' + (lx0 + 52 + rMax) + '" y="' + (ccy + 5) + '" style="font-size:13px;fill:var(--ink)">' + (v / 1e6) + ' M geceleme</text>';
+      cy += h;
+    });
+    const tcy = cy + 14, tcx = lx0 + 30 + rMax / 2;
+    s += '<circle cx="' + tcx + '" cy="' + tcy + '" r="8" fill="' + col(90) + '" stroke="var(--g1)" stroke-width="3"/>';
+    s += '<text x="' + (lx0 + 52 + rMax) + '" y="' + (tcy + 5) + '" style="font-size:13px;fill:var(--ink)">Türkiye NUTS 2 bölgesi</text>';
+    // renk çubuğu
+    const cbx = X1 + 34, cbw = 18;
+    s += '<rect x="' + cbx + '" y="' + Y0 + '" width="' + cbw + '" height="' + (Y1 - Y0) + '" fill="url(#p-grad)" stroke="var(--ink-3)"/>';
+    [0, 20, 40, 60, 80, 100].forEach(v => { const yy = Y1 - (Y1 - Y0) * v / 100; s += '<line class="axis" x1="' + (cbx + cbw) + '" x2="' + (cbx + cbw + 5) + '" y1="' + yy + '" y2="' + yy + '"/><text class="tick" x="' + (cbx + cbw + 8) + '" y="' + (yy + 4) + '" style="font-size:12px;fill:var(--ink)">' + v + '</text>'; });
+    s += '<text class="ttl" transform="translate(' + (W - 6) + ',' + ((Y0 + Y1) / 2) + ') rotate(-90)" text-anchor="middle" style="font-size:13.5px">Yabancı ziyaretçi payı (%)</text>';
+  }
+  // etiketler
+  const byId = {}; P.forEach(p => { byId[p.r.id] = p; });
+  const labs = (narrow ? PLAB.filter(l => l[2] === 'tr' || ['ES70', 'ES53', 'FR10', 'EL42'].indexOf(l[0]) >= 0) : PLAB).filter(l => byId[l[0]]);
+  const avoid = labs.map(l => ({ x: byId[l[0]].x, y: byId[l[0]].y, r: byId[l[0]].rad, id: l[0] }));
+  const angles = [-45, -135, 45, 135, -90, 90, 0, 180, -25, -155, 25, 155, -65, -115, 65, 115];
+  const dists = [8, 20, 36, 56, 80, 110, 145];
+  labs.forEach(([id, txt, st]) => {
+    const p = byId[id], lines = labelLines(txt), boxed = st === 'tr' || st === 'box', bold = st !== '';
+    const cw = bold ? 7.3 : 6.8, lw = Math.max(...lines.map(l => l.length)) * cw + (boxed ? 12 : 4), lh = lines.length * 15 + (boxed ? 6 : 2);
+    let best = null;
+    outer: for (const d of dists) for (const a of angles) {
+      const ux = Math.cos(a * Math.PI / 180), uy = Math.sin(a * Math.PI / 180);
+      const px = p.x + ux * (p.rad + d), py = p.y + uy * (p.rad + d);
+      const cx = px + ux * lw / 2, cy = py + uy * lh / 2;
+      const b = [cx - lw / 2, cy - lh / 2, cx + lw / 2, cy + lh / 2];
+      if (b[0] < X0 + 2 || b[1] < Y0 + 2 || b[2] > X1 - 2 || b[3] > Y1 - 2) continue;
+      if (placed.some(q => b[0] < q[2] + 3 && b[2] > q[0] - 3 && b[1] < q[3] + 3 && b[3] > q[1] - 3)) continue;
+      if (avoid.some(c => rectCircle(b, c))) continue;
+      best = { b, ux, uy, d }; break outer;
+    }
+    if (!best) return;
+    placed.push(best.b);
+    const b = best.b, ink = st === 'tr' ? 'var(--g1)' : 'var(--ink-2)';
+    const nx = Math.max(b[0], Math.min(p.x, b[2])), ny = Math.max(b[1], Math.min(p.y, b[3]));
+    const dd = Math.hypot(nx - p.x, ny - p.y);
+    if (dd > p.rad + 6) {
+      const ex = p.x + (nx - p.x) / dd * p.rad, ey = p.y + (ny - p.y) / dd * p.rad;
+      s += '<line x1="' + ex.toFixed(1) + '" y1="' + ey.toFixed(1) + '" x2="' + nx.toFixed(1) + '" y2="' + ny.toFixed(1) + '" stroke="' + ink + '" stroke-width="1.1"/>';
+    }
+    if (boxed) s += '<rect x="' + b[0] + '" y="' + b[1] + '" width="' + lw + '" height="' + lh + '" rx="4" fill="var(--surface)" stroke="' + (st === 'tr' ? 'var(--g1)' : 'var(--ink)') + '" stroke-width="1.2"/>';
+    lines.forEach((ln, i) => {
+      const tx = boxed ? b[0] + 6 : b[0] + 2, ty = b[1] + (boxed ? 15 : 13) + i * 15;
+      s += '<text x="' + tx + '" y="' + ty + '" style="font:' + (bold ? 700 : 500) + ' 12.5px var(--font-body);fill:' + (st === 'tr' ? 'var(--g1)' : 'var(--ink)') + ';' + (boxed ? '' : 'paint-order:stroke;stroke:var(--halo);stroke-width:3px;stroke-linejoin:round') + '">' + esc(ln) + '</text>';
+    });
+  });
+  s += '<circle id="bub-hov" r="0" fill="none" stroke="var(--ink)" stroke-width="2" pointer-events="none"/>';
+  s += '<rect id="bub-hit" x="' + X0 + '" y="' + Y0 + '" width="' + (X1 - X0) + '" height="' + (Y1 - Y0) + '" fill="transparent"/>';
+  box.innerHTML = s + '</svg>';
+  // dar ekranda göstergeler HTML olarak
+  const keys = $('p-keys'); keys.hidden = !narrow;
+  if (narrow) {
+    keys.innerHTML = '<div class="kg"><span>Yabancı ziyaretçi payı (%)</span><span class="grad" style="background:linear-gradient(90deg,' + ramp7().join(',') + ')"></span><span class="kt"><span>0</span><span>50</span><span>100</span></span></div>' +
+      '<div class="kg"><span>Balon boyutu: toplam geceleme</span><svg width="210" height="34" aria-hidden="true">' + [10e6, 50e6, 100e6].map((v, i) => { const r = rS(v); return '<circle cx="' + [12, 48, 96][i] + '" cy="' + (32 - r) + '" r="' + r + '" fill="none" stroke="var(--ink-2)"/>'; }).join('') + '<text x="122" y="30" style="font-size:11px;fill:var(--ink-2)">10/50/100 M</text></svg></div>' +
+      '<div class="kg" style="flex-direction:row;align-items:center;gap:8px"><svg width="20" height="20"><circle cx="10" cy="10" r="7" fill="' + col(90) + '" stroke="var(--g1)" stroke-width="3"/></svg>Türkiye NUTS 2 bölgesi</div>' +
+      '<div class="kg" style="flex-direction:row;align-items:center;gap:8px"><svg width="24" height="4"><line x1="0" x2="24" y1="2" y2="2" stroke="var(--ink-3)" stroke-dasharray="6 4" stroke-width="1.3"/></svg>Ortanca: ' + nf1.format(mx) + ' gece/kişi, ' + nfInt.format(my) + ' gece/km²</div>';
+  }
+  const svgEl = box.querySelector('svg'), hov = box.querySelector('#bub-hov'), hit = box.querySelector('#bub-hit');
+  const del = d3.Delaunay.from(P, p => p.x, p => p.y);
+  function find(e) {
+    const q = svgPoint(svgEl, e); let best = null;
+    P.forEach(p => { if (Math.hypot(p.x - q.x, p.y - q.y) <= p.rad && (!best || p.rad < best.rad)) best = p; });
+    if (best) return best;
+    const p = P[del.find(q.x, q.y)];
+    return p && Math.hypot(p.x - q.x, p.y - q.y) <= Math.max(p.rad + 6, 14) ? p : null;
+  }
+  hit.addEventListener('pointermove', e => {
+    const p = find(e);
+    if (!p) { hov.setAttribute('r', 0); hit.style.cursor = 'default'; hideTip(); return; }
+    hov.setAttribute('cx', p.x); hov.setAttribute('cy', p.y); hov.setAttribute('r', p.rad + 3);
+    hit.style.cursor = FE[p.r.id] ? 'pointer' : 'default';
+    const r = p.r, dbl = r.int > mx && r.den > my;
+    showTipAt(e.clientX, e.clientY, '<b>' + esc(shortName(r.id)) + '</b><div class="t2">' + r.id + ' · ' + esc(countryName(r.id)) + '</div><div class="t3">' +
+      '<div class="tl"><em>Nüfus başına geceleme</em><span>' + fmtRatio(r.int) + '</span></div>' +
+      '<div class="tl"><em>km² başına geceleme</em><span>' + nfInt.format(r.den) + '</span></div>' +
+      '<div class="tl"><em>Toplam geceleme</em><span>' + mil(r.nt) + '</span></div>' +
+      '<div class="tl"><em>Yabancı ziyaretçi payı</em><span>' + (r.fs == null ? 'veri yok' : pct(r.fs)) + '</span></div></div>' +
+      (dbl ? '<div class="t2" style="margin-top:4px">Çift yüksek baskı bölgesinde</div>' : '') +
+      (FE[r.id] ? '<div class="t2" style="margin-top:2px">Tıklayın: haritada açın</div>' : '<div class="t2" style="margin-top:2px">Bu bölgenin sınırı haritada yok</div>'));
+  });
+  hit.addEventListener('pointerleave', () => { hov.setAttribute('r', 0); hideTip(); });
+  hit.addEventListener('click', e => { const p = find(e); if (p && FE[p.r.id]) openOnMap(p.r.id, PS.yi); });
+}
+function drawPTable(rows, mx, my) {
+  const list = rows.slice().sort((a, b) => b.int - a.int);
+  $('p-dt-sum').textContent = 'Veri tablosu (' + list.length + ' bölge, nüfus başına gecelemeye göre sıralı)';
+  let h = '<thead><tr><th>Sıra</th><th class="l">Bölge</th><th>Nüfus başına<br>geceleme</th><th>km² başına<br>geceleme</th><th>Toplam<br>geceleme</th><th>Yabancı<br>payı</th><th class="l">Çift yüksek<br>baskı</th></tr></thead><tbody>';
+  list.forEach((r, i) => {
+    const nm = FE[r.id] ? '<button type="button" class="lnk" data-id="' + r.id + '">' + esc(shortName(r.id)) + '</button>' : esc(shortName(r.id));
+    h += '<tr' + (r.c === 'TR' ? ' class="tr"' : '') + '><td>' + (i + 1) + '</td><td class="l">' + nm + '<span class="cn">' + r.id + ' · ' + esc(countryName(r.id)) + '</span></td><td>' + fmtRatio(r.int) + '</td><td>' + nfInt.format(r.den) + '</td><td>' + mil(r.nt) + '</td><td>' + (r.fs == null ? '<span class="na">veri yok</span>' : pct(r.fs)) + '</td><td class="l">' + (r.int > mx && r.den > my ? 'Evet' : '–') + '</td></tr>';
+  });
+  const t = $('p-table'); t.innerHTML = h + '</tbody>';
+  t.querySelectorAll('.lnk').forEach(b => b.addEventListener('click', () => openOnMap(b.dataset.id, PS.yi)));
+}
+
+/* ================= 3. ZAMANSAL GELİŞİM ================= */
+const G_DEFAULT = ['TR61', 'TR10', 'TR32', 'ES70', 'FR10', 'ES51', 'HR03', 'ES53', 'EL42'];
+const G_STYLE = {
+  TR61: { c: '--g1', d: '', w: 3.6 }, TR10: { c: '--g2', d: '', w: 3.2 }, TR32: { c: '--g1', d: '9 6', w: 3.2 },
+  ES70: { c: '--e1', d: '', w: 3.2 }, FR10: { c: '--e2', d: '', w: 2.8 }, ES51: { c: '--e3', d: '', w: 2.8 },
+  HR03: { c: '--e4', d: '9 6', w: 2.8 }, ES53: { c: '--e5', d: '1 6', w: 3.4 }, EL42: { c: '--e6', d: '9 6', w: 2.8 }
+};
+const G_EXTRA_TR = [{ c: '--g2', d: '9 6', w: 3 }, { c: '--g1', d: '1 6', w: 3.4 }, { c: '--g2', d: '1 6', w: 3.4 }];
+const G_EXTRA_EU = [{ c: '--e7', d: '', w: 2.8 }, { c: '--e8', d: '9 6', w: 2.8 }, { c: '--e2', d: '9 6', w: 2.8 }, { c: '--e3', d: '9 6', w: 2.8 }, { c: '--e7', d: '1 6', w: 3.4 }, { c: '--e6', d: '', w: 2.8 }, { c: '--e1', d: '9 6', w: 2.8 }];
+const GS = { ids: [], st: {} };
+function gAdd(id) {
+  if (GS.ids.indexOf(id) >= 0 || GS.ids.length >= 12) return;
+  let st = G_STYLE[id];
+  const used = GS.ids.map(i => GS.st[i].c + GS.st[i].d);
+  if (!st || used.indexOf(st.c + st.d) >= 0) st = (D.regions[id].c === 'TR' ? G_EXTRA_TR : G_EXTRA_EU).find(x => used.indexOf(x.c + x.d) < 0) || { c: '--e8', d: '2 3', w: 2.5 };
+  GS.ids.push(id); GS.st[id] = st;
+}
+function gReset() { GS.ids = []; GS.st = {}; G_DEFAULT.forEach(id => { if (D.series[id]) gAdd(id); }); }
+function gName(id) { return id === 'FR10' ? 'Ile de France' : shortName(id); }
+function buildGrowthControls() {
+  const add = $('g-add'), byC = {};
+  N2IDS.filter(id => D.series[id].nt).forEach(id => { (byC[D.regions[id].c] = byC[D.regions[id].c] || []).push(id); });
+  const cs = Object.keys(byC).filter(c => D.regions[c]).sort((a, b) => a === 'TR' ? -1 : b === 'TR' ? 1 : D.regions[a].n.localeCompare(D.regions[b].n, 'tr'));
+  add.innerHTML = '<option value="">NUTS2 bölgesi seçin…</option>' + cs.map(c => '<optgroup label="' + esc(D.regions[c].n) + '">' +
+    byC[c].sort((a, b) => shortName(a).localeCompare(shortName(b), 'tr')).map(id => '<option value="' + id + '">' + esc(shortName(id)) + ' (' + id + ')</option>').join('') + '</optgroup>').join('');
+  add.addEventListener('change', () => { if (add.value) { gAdd(add.value); add.value = ''; renderGrowth(); } });
+  $('g-reset').addEventListener('click', () => { gReset(); renderGrowth(); });
+  gReset();
+}
+function lineSw(st) { return '<svg width="26" height="8" aria-hidden="true"><line x1="2" x2="24" y1="4" y2="4" stroke="var(' + st.c + ')" stroke-width="3" stroke-linecap="round"' + (st.d ? ' stroke-dasharray="' + st.d.replace('9 6', '6 4').replace('1 6', '1 4') + '"' : '') + '/></svg>'; }
+function renderGrowth() {
+  const full = GS.ids.length >= 12, add = $('g-add');
+  add.disabled = full;
+  add.querySelector('option[value=""]').textContent = full ? 'En fazla 12 destinasyon (birini çıkarın)' : 'NUTS2 bölgesi seçin…';
+  add.querySelectorAll('option').forEach(o => { if (o.value) o.disabled = GS.ids.indexOf(o.value) >= 0; });
+  $('g-chips').innerHTML = GS.ids.map(id => '<span class="chip' + (D.regions[id].c === 'TR' ? ' tr' : '') + '">' + lineSw(GS.st[id]) + '<span title="' + esc(D.regions[id].n) + '">' + esc(gName(id)) + '</span><button type="button" data-id="' + id + '" aria-label="' + esc(gName(id)) + ' destinasyonunu çıkar">×</button></span>').join('') ||
+    '<span class="empty">Seçili destinasyon yok. Yukarıdan ekleyin.</span>';
+  $('g-chips').querySelectorAll('button').forEach(b => b.addEventListener('click', () => { GS.ids = GS.ids.filter(i => i !== b.dataset.id); delete GS.st[b.dataset.id]; renderGrowth(); }));
+  const ser = GS.ids.map(id => {
+    const nt = YEARS.map((y, i) => g(D.series[id], 'nt', i));
+    return { id, st: GS.st[id], tr: D.regions[id].c === 'TR', a: nt.map(v => v == null ? null : v / 1e6), b: nt.map(v => v != null && nt[0] ? v / nt[0] * 100 : null) };
+  });
+  drawLinePanel($('g-a'), ser, 'a', 'Milyon geceleme', v => nfInt.format(v), v => nf1.format(v) + ' M gece', false);
+  drawLinePanel($('g-b'), ser, 'b', 'Endeks (2021 = 100)', v => nfInt.format(v), v => nfInt.format(v), true);
+  let h = '<thead><tr><th class="l">Destinasyon</th>' + YEARS.map(y => '<th>' + y + '<br>(milyon)</th>').join('') + '<th>Endeks ' + YEARS[YEARS.length - 1] + '<br>(2021 = 100)</th></tr></thead><tbody>';
+  ser.forEach(s => {
+    h += '<tr' + (s.tr ? ' class="tr"' : '') + '><td class="l">' + esc(gName(s.id)) + '<span class="cn">' + s.id + ' · ' + esc(countryName(s.id)) + '</span></td>' + s.a.map(v => '<td>' + (v == null ? '<span class="na">veri yok</span>' : nf1.format(v)) + '</td>').join('') + '<td>' + (s.b[4] == null ? '–' : nfInt.format(s.b[4])) + '</td></tr>';
+  });
+  $('g-table').innerHTML = h + '</tbody>';
+}
+function drawLinePanel(el, ser, key, yTitle, tickFmt, tipFmt, base) {
+  const W = Math.max(300, el.clientWidth || 640), narrow = W < 540;
+  const H = narrow ? 320 : Math.round(Math.min(560, Math.max(400, W * 0.72)));
+  const endTxt = s => { let i = s[key].length - 1; while (i >= 0 && s[key][i] == null) i--; return i < 0 ? '' : gName(s.id) + (base ? ' (' + nfInt.format(s[key][i]) + ')' : ''); };
+  const labW = narrow ? 0 : Math.min(250, d3.max(ser, s => endTxt(s).length * (s.tr ? 7.6 : 7)) + 18 || 0);
+  const m = { l: narrow ? 46 : 64, r: 12 + labW, t: 12, b: 34 };
+  const X0 = m.l, X1 = W - m.r, Y0 = m.t, Y1 = H - m.b;
+  const all = []; ser.forEach(s => s[key].forEach(v => { if (v != null) all.push(v); }));
+  if (!ser.length || !all.length) { el.innerHTML = '<div class="empty" style="padding:40px 0;text-align:center">Grafik için en az bir destinasyon ekleyin.</div>'; return; }
+  const x = d3.scalePoint().domain(YEARS).range([X0 + 22, X1 - 8]);
+  let lo = d3.min(all), hi = d3.max(all);
+  if (base) { lo = Math.min(lo, 100); }
+  const pad = (hi - lo) * 0.06 || 1;
+  const y = d3.scaleLinear().domain([lo - pad, hi + pad]).range([Y1, Y0]).nice(6);
+  const yt = y.ticks(6);
+  let s = '<svg class="viz" width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(yTitle) + ', 2021–2025. Değerler aşağıdaki tabloda.">';
+  s += '<g class="grid">' + yt.map(t => '<line x1="' + X0 + '" x2="' + X1 + '" y1="' + y(t) + '" y2="' + y(t) + '"/>').join('') + '</g>';
+  s += '<line class="axis" x1="' + X0 + '" x2="' + X0 + '" y1="' + Y0 + '" y2="' + Y1 + '"/><line class="axis" x1="' + X0 + '" x2="' + (W - 6) + '" y1="' + Y1 + '" y2="' + Y1 + '"/>';
+  yt.forEach(t => { s += '<text class="tick" x="' + (X0 - 8) + '" y="' + (y(t) + 4) + '" text-anchor="end" style="font-size:13px;fill:var(--ink)">' + tickFmt(t) + '</text>'; });
+  YEARS.forEach(yr => { s += '<line class="axis" x1="' + x(yr) + '" x2="' + x(yr) + '" y1="' + Y1 + '" y2="' + (Y1 + 5) + '"/><text class="tick" x="' + x(yr) + '" y="' + (Y1 + 21) + '" text-anchor="middle" style="font-size:13px;fill:var(--ink)">' + yr + '</text>'; });
+  s += '<text class="ttl" transform="translate(' + (narrow ? 11 : 15) + ',' + ((Y0 + Y1) / 2) + ') rotate(-90)" text-anchor="middle" style="font-size:' + (narrow ? 12 : 14) + 'px">' + esc(yTitle) + '</text>';
+  if (base) s += '<line x1="' + X0 + '" x2="' + X1 + '" y1="' + y(100) + '" y2="' + y(100) + '" stroke="var(--ink-3)" stroke-width="1.2"/>';
+  s += '<line class="xh" x1="0" x2="0" y1="' + Y0 + '" y2="' + Y1 + '" stroke="var(--ink-3)" stroke-width="1" opacity="0"/>';
+  const line = d3.line().defined(v => v != null).x((v, i) => x(YEARS[i])).y(v => y(v));
+  ser.slice().reverse().forEach(se => {
+    s += '<path d="' + line(se[key]) + '" fill="none" stroke="var(' + se.st.c + ')" stroke-width="' + se.st.w + '" stroke-linejoin="round" stroke-linecap="round"' + (se.st.d ? ' stroke-dasharray="' + se.st.d + '"' : '') + '/>';
+    se[key].forEach((v, i) => { if (v != null) s += '<circle class="gdot" data-i="' + i + '" cx="' + x(YEARS[i]) + '" cy="' + y(v).toFixed(1) + '" r="5" fill="var(' + se.st.c + ')"/>'; });
+  });
+  if (!narrow) {
+    const ends = ser.map(se => { let i = se[key].length - 1; while (i >= 0 && se[key][i] == null) i--; return i < 0 ? null : { se, i, y: y(se[key][i]) }; }).filter(Boolean).sort((a, b) => a.y - b.y);
+    const gap = 17;
+    for (let k = 1; k < ends.length; k++) if (ends[k].y - ends[k - 1].y < gap) ends[k].y = ends[k - 1].y + gap;
+    const over = ends.length ? ends[ends.length - 1].y - (Y1 - 4) : 0;
+    if (over > 0) { ends.forEach(e => { e.y -= over; }); for (let k = ends.length - 2; k >= 0; k--) if (ends[k + 1].y - ends[k].y < gap) ends[k].y = ends[k + 1].y - gap; }
+    ends.forEach(e => {
+      s += '<text x="' + (x(YEARS[e.i]) + 14) + '" y="' + (e.y + 5).toFixed(1) + '" style="font:' + (e.se.tr ? 700 : 500) + ' 13px var(--font-body);fill:var(' + e.se.st.c + ')">' + esc(endTxt(e.se)) + '</text>';
+    });
+  }
+  s += '<rect class="ghit" x="' + X0 + '" y="' + Y0 + '" width="' + (X1 - X0) + '" height="' + (Y1 - Y0) + '" fill="transparent"/>';
+  el.innerHTML = s + '</svg>';
+  const svgEl = el.querySelector('svg'), hit = el.querySelector('.ghit'), cross = el.querySelector('.xh');
+  hit.addEventListener('pointermove', e => {
+    const q = svgPoint(svgEl, e);
+    let bi = 0; YEARS.forEach((yr, i) => { if (Math.abs(x(yr) - q.x) < Math.abs(x(YEARS[bi]) - q.x)) bi = i; });
+    cross.setAttribute('x1', x(YEARS[bi])); cross.setAttribute('x2', x(YEARS[bi])); cross.setAttribute('opacity', 1);
+    el.querySelectorAll('.gdot').forEach(c => c.setAttribute('r', +c.dataset.i === bi ? 6.5 : 5));
+    const rows = ser.map(se => ({ se, v: se[key][bi] })).sort((a, b) => (b.v == null ? -Infinity : b.v) - (a.v == null ? -Infinity : a.v));
+    showTipAt(e.clientX, e.clientY, '<b>' + YEARS[bi] + ' · ' + esc(yTitle) + '</b><div class="t3">' + rows.map(r =>
+      '<div class="tl"><em>' + lineSw(r.se.st) + esc(gName(r.se.id)) + '</em><span>' + (r.v == null ? 'veri yok' : tipFmt(r.v)) + '</span></div>').join('') + '</div>');
+  });
+  hit.addEventListener('pointerleave', () => { cross.setAttribute('opacity', 0); el.querySelectorAll('.gdot').forEach(c => c.setAttribute('r', 5)); hideTip(); });
+}
+
+/* ================= 4. MEVSİMSELLİK ================= */
+const MS = { yi: 4 };
+let refreshMYears;
+function buildSeasonControls() {
+  refreshMYears = makeSeg($('m-years'), YEARS.map((y, i) => ({ v: String(i), label: y })), v => +v === MS.yi, v => { MS.yi = +v; renderSeason(); });
+}
+function renderSeason() {
+  refreshMYears();
+  const yi = MS.yi, yr = YEARS[yi], cand = [];
+  N2IDS.forEach(id => { const nt = g(D.series[id], 'nt', yi), se = seasonOf(id, yi); if (nt != null && se) cand.push({ id, nt, se, gi: gini(se.sh) }); });
+  const top = cand.sort((a, b) => b.nt - a.nt).slice(0, 25).sort((a, b) => b.gi - a.gi);
+  $('m-title').textContent = 'En Yoğun 25 Avrupa NUTS 2 Bölgesinde Mevsimsel Yoğunlaşma (' + yr + ')';
+  $('m-src').innerHTML = 'Kaynak: Eurostat (tour_occ_nin2m, ' + yr + '; n=' + cand.length + ' tam eşleşen NUTS 2 içinden toplam gecelemeye göre ilk 25 bölge). Parantez içi değerler ' + yr + ' yıllık toplam gecelemeyi (milyon) gösterir.<br>Not: Eurostat tour_occ_nin2m aylık bölgesel veri setinde Türkiye\'ye ait aylık bölgesel geceleme verisi yer almamaktadır.';
+  drawHeat(top);
+}
+function drawHeat(top) {
+  const box = $('heat'), avail = box.parentElement.clientWidth - 32 || 1200, W = Math.max(1040, avail);
+  const labW = 250, giniW = 300, cbW = 92, gap = 16;
+  const cellW = (W - labW - giniW - cbW - gap) / 12, cellH = 36;
+  const X0 = labW, Y0 = 78, H = Y0 + top.length * cellH + 12;
+  const col = contScale(0, 30), gmax = Math.max(0.65, d3.max(top, r => r.gi) || 0.65), gcol = contScale(0, gmax);
+  let s = '<svg class="viz" width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="En yoğun 25 NUTS2 bölgesinde ayların yıllık geceleme içindeki payı ve Gini katsayısı.">';
+  s += '<defs>' + gradDef('m-grad', true) + '</defs>';
+  MONTHS.forEach((mn, j) => {
+    const cx = X0 + j * cellW + cellW / 2;
+    s += '<text x="' + cx + '" y="' + (Y0 - 22) + '" text-anchor="middle" style="font:700 15px var(--font-body);fill:var(--ink)">' + mn + '</text>';
+    s += '<line class="axis" x1="' + cx + '" x2="' + cx + '" y1="' + (Y0 - 12) + '" y2="' + (Y0 - 6) + '"/>';
+  });
+  top.forEach((r, i) => {
+    const y0 = Y0 + i * cellH;
+    s += '<text class="rl" data-id="' + r.id + '" x="' + (X0 - 12) + '" y="' + (y0 + cellH / 2 + 5) + '" text-anchor="end" style="font-size:14.5px;fill:var(--ink);cursor:' + (FE[r.id] ? 'pointer' : 'default') + '">' + esc(abbr(r.id)) + ' (' + r.id + ')</text>';
+    s += '<line class="axis" x1="' + (X0 - 7) + '" x2="' + (X0 - 2) + '" y1="' + (y0 + cellH / 2) + '" y2="' + (y0 + cellH / 2) + '"/>';
+    r.se.sh.forEach((v, j) => {
+      const c = col(v), x0 = X0 + j * cellW;
+      s += '<rect class="hc" data-r="' + i + '" data-m="' + j + '" x="' + (x0 + 1).toFixed(1) + '" y="' + (y0 + 1) + '" width="' + (cellW - 2).toFixed(1) + '" height="' + (cellH - 2) + '" fill="' + c + '" stroke="var(--cell-edge)" stroke-width=".6"/>';
+      s += '<text x="' + (x0 + cellW / 2).toFixed(1) + '" y="' + (y0 + cellH / 2 + 5) + '" text-anchor="middle" pointer-events="none" style="font:' + (v >= 14 ? 700 : 400) + ' 13px var(--font-body);fill:' + inkOn(c) + '">' + nf1.format(v) + '</text>';
+    });
+  });
+  // Gini paneli
+  const GX0 = X0 + 12 * cellW + gap, gW = giniW - 120;
+  const gx = d3.scaleLinear().domain([0, gmax]).range([GX0, GX0 + gW]);
+  s += '<text class="ttl" x="' + (GX0 + gW / 2 + 30) + '" y="' + (Y0 - 50) + '" text-anchor="middle" style="font-size:14.5px">Gini (Toplam)</text>';
+  s += '<line class="axis" x1="' + GX0 + '" x2="' + (GX0 + giniW - 14) + '" y1="' + (Y0 - 6) + '" y2="' + (Y0 - 6) + '"/>';
+  [0, 0.25, 0.5].forEach(t => {
+    s += '<text x="' + gx(t) + '" y="' + (Y0 - 18) + '" text-anchor="middle" style="font-size:13px;fill:var(--ink-2)">' + nf2.format(t) + '</text>';
+    s += '<line x1="' + gx(t) + '" x2="' + gx(t) + '" y1="' + (Y0 - 6) + '" y2="' + (Y0 + top.length * cellH) + '" stroke="var(--ink-3)" stroke-dasharray="2 3" opacity=".6"/>';
+  });
+  top.forEach((r, i) => {
+    const y0 = Y0 + i * cellH, bh = cellH * 0.72, by = y0 + (cellH - bh) / 2;
+    s += '<rect x="' + GX0 + '" y="' + by + '" width="' + Math.max(1, gx(r.gi) - GX0).toFixed(1) + '" height="' + bh + '" fill="' + gcol(r.gi) + '" stroke="var(--ink-3)" stroke-width=".6"/>';
+    s += '<text x="' + (gx(r.gi) + 5).toFixed(1) + '" y="' + (y0 + cellH / 2 + 5) + '" style="font-size:12.5px;fill:var(--ink)">' + nf2.format(r.gi) + '  (' + mil(r.nt) + ')</text>';
+  });
+  // renk çubuğu
+  const cbx = W - cbW + 12, cbw = 18, cy0 = Y0, cy1 = Y0 + top.length * cellH;
+  s += '<rect x="' + cbx + '" y="' + cy0 + '" width="' + cbw + '" height="' + (cy1 - cy0) + '" fill="url(#m-grad)" stroke="var(--ink-3)"/>';
+  [0, 5, 10, 15, 20, 25, 30].forEach(v => { const yy = cy1 - (cy1 - cy0) * v / 30; s += '<line class="axis" x1="' + (cbx + cbw) + '" x2="' + (cbx + cbw + 5) + '" y1="' + yy + '" y2="' + yy + '"/><text x="' + (cbx + cbw + 8) + '" y="' + (yy + 4) + '" style="font-size:12.5px;fill:var(--ink)">' + v + '</text>'; });
+  s += '<text transform="translate(' + (W - 8) + ',' + ((cy0 + cy1) / 2) + ') rotate(-90)" text-anchor="middle" style="font-size:13px;fill:var(--ink-2)">Yıllık toplam içindeki aylık pay (%)</text>';
+  box.innerHTML = s + '</svg>';
+  const svgEl = box.querySelector('svg');
+  svgEl.addEventListener('pointermove', e => {
+    const t = e.target;
+    if (t.classList && t.classList.contains('hc')) {
+      const r = top[+t.dataset.r], j = +t.dataset.m;
+      showTipAt(e.clientX, e.clientY, '<b>' + esc(shortName(r.id)) + ' · ' + MONTHS_L[j] + ' ' + YEARS[MS.yi] + '</b><div class="t3">' + nfInt.format(r.se.mo[j]) + ' gece<br>Yıllık toplam içindeki payı: ' + pct(r.se.sh[j]) + '</div>');
+    } else if (t.classList && t.classList.contains('rl')) {
+      const r = top.find(o => o.id === t.dataset.id);
+      showTipAt(e.clientX, e.clientY, '<b>' + esc(D.regions[r.id].n) + '</b><div class="t2">' + r.id + ' · ' + esc(countryName(r.id)) + '</div><div class="t3">Gini: ' + nf2.format(r.gi) + ' · toplam ' + mil(r.nt) + ' gece</div>' + (FE[r.id] ? '<div class="t2">Tıklayın: haritada açın</div>' : ''));
+    } else hideTip();
+  });
+  svgEl.addEventListener('pointerleave', hideTip);
+  svgEl.addEventListener('click', e => { const t = e.target; if (t.classList && t.classList.contains('rl')) openOnMap(t.dataset.id, MS.yi); });
+}
+
+})();
+</script>
+
+</body></html>
